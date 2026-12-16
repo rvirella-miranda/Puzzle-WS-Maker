@@ -338,6 +338,7 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
     <h3 id="h5t">5. Print</h3>
     <label class="chk"><input type="checkbox" id="key"> Include answer key page</label>
     <button class="btn print" id="print">🖨️ Print worksheet</button>
+    <p class="msg bad" id="printmsg" style="display:none"></p>
     <p class="hint">In the print window, set <b>Margins</b> to <b>None</b> (or Default) and turn off <b>Headers and footers</b>. To make a PDF, choose “Save as PDF.”</p>
   </div>
 </aside>
@@ -1206,7 +1207,8 @@ function mzBuild(){
    const j=effective()[P[k+1]].custom?P[k]:P[k+1];if(effective()[j].custom)break;
    S.problems[j]=genOne(S.problems[j].topic||pick(sel),new Set(S.problems.map(pk)));}}
  const ans=effective().map(p=>p.short||p.answer||'?'),sig=P.join(',')+'|'+ans.map(norm).join('|');
- if(S.mzSig===sig&&S.mzLabels)return;
+ const MZV=2; // bump when the maze layout rules change so saved mazes rebuild
+ if(S.mzSig===sig&&S.mzLabels&&S.mzLabels.v===MZV&&S.mzLabels.decoys)return;
  const L={},key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b),onP=new Set(P),f=P[P.length-1];
  for(let k=0;k<P.length-1;k++)L[key(P[k],P[k+1])]=ans[P[k]];
  L.hive=ans[f];
@@ -1218,6 +1220,7 @@ function mzBuild(){
   L[k]=distract(base,avoid,ans)}
  // two decoy hives under other bottom-row cells; their labels never match that cell's answer
  const bottom=[];for(let c=0;c<C;c++){const i=(R-1)*C+c;if(i!==f)bottom.push(i)}
+ L.v=MZV;
  L.decoys=shuffle(bottom).slice(0,2).map(i=>({i,t:distract(ans[i],new Set([norm(ans[i]),norm(L.hive),...touching(i)]),ans)}));
  S.mzLabels=L;S.mzSig=sig;
 }
@@ -1370,7 +1373,17 @@ document.getElementById('regen').onclick=()=>{makeProblems();render()};
 document.getElementById('autoprice').onclick=()=>{autoPrice();buildUI();render()};
 document.getElementById('custom').oninput=e=>{S.custom=e.target.value;render()};
 document.getElementById('key').onchange=e=>{S.key=e.target.checked;render()};
-document.getElementById('print').onclick=()=>window.print();
+document.getElementById('print').onclick=()=>{
+ // Previews that embed this page (like a file preview inside a chat or editor) often block printing,
+ // and the browser then ignores print() silently — so say so instead of doing nothing.
+ let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+ const msg=document.getElementById('printmsg');
+ if(framed){msg.style.display='';msg.innerHTML='This preview window blocks printing. Open the page in a normal browser tab (your GitHub Pages link, or the downloaded <b>index.html</b> opened in Chrome, Edge, or Safari) and click Print there.'}
+ const t=Date.now();
+ try{window.print()}catch(e){msg.style.display='';msg.textContent='Your browser blocked printing here. Press Ctrl+P (or ⌘P on a Mac) instead.';return}
+ // print() returns almost instantly when it was blocked; when it works it waits for the print dialog
+ if(!framed&&Date.now()-t<60){setTimeout(()=>{msg.style.display='';msg.textContent='If no print window opened, press Ctrl+P (or ⌘P on a Mac).'},300)}
+};
 
 function fit(){
  const main=document.querySelector('main'),pages=document.getElementById('pages');
