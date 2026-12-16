@@ -189,6 +189,7 @@ table.key .qimg{max-height:80px;margin:4px 0 0}
 .mz .kans{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:700;background:#fff;border:1.5px solid #111;border-radius:9px;padding:1px 8px;white-space:nowrap;z-index:2}
 .mz .tag{position:absolute;display:flex;align-items:center;gap:6px;font-family:'Luckiest Guy',Verdana,sans-serif;font-size:21px;letter-spacing:1.5px;line-height:1;white-space:nowrap}
 .mz .tag svg{width:44px;height:44px}
+.mz .tag.decoy{opacity:.35}
 .keypath{font-size:13px;line-height:1.5;margin:0 0 8px;text-align:center}
 
 /* topic picker */
@@ -1209,17 +1210,20 @@ function mzBuild(){
  const L={},key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b),onP=new Set(P),f=P[P.length-1];
  for(let k=0;k<P.length-1;k++)L[key(P[k],P[k+1])]=ans[P[k]];
  L.hive=ans[f];
- const touching=i=>Object.entries(L).filter(([k])=>k==='hive'?i===f:k.split('-').map(Number).includes(i)).map(([,v])=>norm(v));
+ const touching=i=>Object.entries(L).filter(([k])=>k==='decoys'?false:k==='hive'?i===f:k.split('-').map(Number).includes(i)).map(([,v])=>norm(v));
  const edges=[];for(let i=0;i<N;i++){if(i%C<C-1)edges.push([i,i+1]);if(i+C<N)edges.push([i,i+C])}
  for(const[a,b]of shuffle(edges)){const k=key(a,b);if(L[k]!==undefined)continue;
   const avoid=new Set([norm(ans[a]),norm(ans[b]),...touching(a),...touching(b)]);
   const base=onP.has(a)&&!onP.has(b)?ans[a]:onP.has(b)&&!onP.has(a)?ans[b]:ans[pick([a,b])];
   L[k]=distract(base,avoid,ans)}
+ // two decoy hives under other bottom-row cells; their labels never match that cell's answer
+ const bottom=[];for(let c=0;c<C;c++){const i=(R-1)*C+c;if(i!==f)bottom.push(i)}
+ L.decoys=shuffle(bottom).slice(0,2).map(i=>({i,t:distract(ans[i],new Set([norm(ans[i]),norm(L.hive),...touching(i)]),ans)}));
  S.mzLabels=L;S.mzSig=sig;
 }
 function mazeHTML(probs,isKey,H){
  const[C,R]=mzDims(),P=S.mzPath,L=S.mzLabels,onP=new Set(P),stepOf={};P.forEach((c,k)=>stepOf[c]=k+1);
- const W=707,top=54,bot=70,side=4,gxMin=50,gyMin=36;
+ const W=707,top=54,bot=80,side=4,gxMin=50,gyMin=36;
  // regular octagons: every side the same length (corner cut = size / (2 + √2))
  const sz=Math.min((W-2*side-gxMin*(C-1))/C,(H-top-bot-gyMin*(R-1))/R),ow=sz,oh=sz,cut=sz/(2+Math.SQRT2);
  const gx=C>1?Math.min(100,(W-2*side-C*sz)/(C-1)):0,gy=R>1?Math.min(70,(H-top-bot-R*sz)/(R-1)):0;
@@ -1242,13 +1246,16 @@ function mazeHTML(probs,isKey,H){
  for(let i=0;i<C*R;i++){const x=X(i%C),y=Y(Math.floor(i/C)),d=4.5;
   bg+=`<polygon class="o1${isKey&&onP.has(i)?' pth':''}" points="${oct(x,y,ow,oh,cut)}"/><polygon class="o2" points="${oct(x+d,y+d,ow-2*d,oh-2*d,cut-d*.586)}"/>`}
  // start + hive
- const s=P[0],f=P[P.length-1],sx=cx(s),fx=cx(f),fy=Y(R-1)+oh,t0=Y(0);
+ const s=P[0],f=P[P.length-1],sx=cx(s),fy=Y(R-1)+oh,t0=Y(0);
  bg+=`<line class="br" x1="${sx}" y1="${t0-16}" x2="${sx}" y2="${t0}"/><path class="br" d="M${sx-6} ${t0-8}l6 7 6-7"/>`;
  fg+=`<div class="tag" style="left:${sx}px;top:${t0-50}px;transform:translateX(-50%)"><svg class="ic" viewBox="0 0 64 64">${BEE}</svg>START</div>`;
- bg+=`<line class="br" x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy+26}"/>`;
- fg+=badge(fx,fy+26,L.hive,140,isKey);
- const hw=Math.min(140,Math.max(48,plainLen(L.hive)*8+26))/2+6,right=f%C<C/2||C===1;
- fg+=`<div class="tag" style="${right?`left:${fx+hw}px`:`right:${W-(fx-hw)}px;flex-direction:row-reverse`};top:${fy+3}px"><svg class="ic" viewBox="0 0 64 64">${HIVE}</svg>HIVE!</div>`;
+ // three hives along the bottom: one real (the path's end), two decoys
+ const pitch=ow+gx,hmax=Math.max(70,Math.min(140,pitch-14));
+ const hives=[{i:f,t:L.hive,real:true},...(L.decoys||[]).map(d=>({...d,real:false}))];
+ for(const h of hives){const hx=cx(h.i);
+  bg+=`<line class="br" x1="${hx}" y1="${fy}" x2="${hx}" y2="${fy+20}"/>`;
+  fg+=badge(hx,fy+20,h.t,hmax,isKey&&h.real);
+  fg+=`<div class="tag${isKey&&!h.real?' decoy':''}" style="left:${hx}px;top:${fy+38}px;transform:translateX(-50%)"><svg class="ic" viewBox="0 0 64 64" style="width:38px;height:38px">${HIVE}</svg></div>`}
  // problems
  const gmax=Math.round(Math.min(ow*.68,oh*.6));
  probs.forEach((p,i)=>{const x=X(i%C),y=Y(Math.floor(i/C));
