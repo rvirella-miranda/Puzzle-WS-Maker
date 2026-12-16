@@ -171,6 +171,11 @@ table.key .qimg{max-height:80px;margin:4px 0 0}
 .mz.small .oc .lbl{font-size:12px}
 .mz.small .oc .mx{font-size:14px}
 .mz.small .oc .mx.wordy,.mz.small .oc .qt{font-size:11.5px}
+.mz.tiny .oc .lbl{font-size:10.5px}
+.mz.tiny .oc .mx{font-size:12.5px;line-height:1.3}
+.mz.tiny .oc .mx.wordy,.mz.tiny .oc .qt{font-size:10px;line-height:1.2}
+.mz.tiny .hx{font-size:12px}
+.mz.tiny .hx.long{font-size:10px}
 .mz .oc .gr{max-width:var(--gmax)!important}
 .mz .oc .qimg{max-height:var(--gmax)}
 .hx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;font-weight:600;line-height:1.05;padding:0 11px;transform:translate(-50%,-50%);z-index:2}
@@ -270,9 +275,11 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
     </div>
     <div id="nWrap"><label class="f" for="n">Number of problems</label>
     <select id="n"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div>
-    <div id="mzWrap"><label class="f" for="mzsize">Maze size</label>
-    <select id="mzsize"><option value="2x3">2 across × 3 down (6 problems)</option><option value="3x3">3 × 3 (9 problems)</option><option value="3x4">3 across × 4 down (12 problems)</option><option value="4x4">4 × 4 (16 problems)</option></select>
-    <p class="hint">Bigger cells = more room for graphs. Every cell gets a problem; only some are on the path to the hive.</p></div>
+    <div id="mzWrap"><label class="f">Maze size (number of octagons)</label>
+    <div class="row2"><div><label class="f" for="mzc" style="margin-top:0">Across</label><select id="mzc"><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div><label class="f" for="mzr" style="margin-top:0">Down</label><select id="mzr"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+    <p class="hint" id="mzcount" style="font-weight:600;color:var(--ink)"></p>
+    <p class="hint">Fewer octagons = bigger cells for graphs and word problems. More octagons = smaller cells, best for short equations. Every cell gets a problem; only some are on the path to the hive.</p></div>
     <button class="btn alt" id="regen">🎲 New set of problems</button>
     <button class="btn alt" id="newpath" style="background:var(--mustard)">🐝 New path through the maze</button>
     <p class="hint">Tip: click any single problem on the worksheet to swap just that one.</p>
@@ -1212,9 +1219,12 @@ function mzBuild(){
 }
 function mazeHTML(probs,isKey,H){
  const[C,R]=mzDims(),P=S.mzPath,L=S.mzLabels,onP=new Set(P),stepOf={};P.forEach((c,k)=>stepOf[c]=k+1);
- const W=707,top=54,bot=70,gx=58,gy=44,side=4;
- const ow=(W-2*side-gx*(C-1))/C,oh=(H-top-bot-gy*(R-1))/R,cut=Math.min(ow,oh)*.25;
- const X=c=>side+c*(ow+gx),Y=r=>top+r*(oh+gy),cx=i=>X(i%C)+ow/2,cy=i=>Y(Math.floor(i/C))+oh/2;
+ const W=707,top=54,bot=70,side=4,gxMin=50,gyMin=36;
+ // regular octagons: every side the same length (corner cut = size / (2 + √2))
+ const sz=Math.min((W-2*side-gxMin*(C-1))/C,(H-top-bot-gyMin*(R-1))/R),ow=sz,oh=sz,cut=sz/(2+Math.SQRT2);
+ const gx=C>1?Math.min(100,(W-2*side-C*sz)/(C-1)):0,gy=R>1?Math.min(70,(H-top-bot-R*sz)/(R-1)):0;
+ const offX=side+(W-2*side-(C*sz+(C-1)*gx))/2,offY=top+Math.max(0,(H-top-bot-(R*sz+(R-1)*gy))/2)*.5;
+ const X=c=>offX+c*(ow+gx),Y=r=>offY+r*(oh+gy),cx=i=>X(i%C)+ow/2,cy=i=>Y(Math.floor(i/C))+oh/2;
  const oct=(x,y,w,h,k)=>[[x+k,y],[x+w-k,y],[x+w,y+k],[x+w,y+h-k],[x+w-k,y+h],[x+k,y+h],[x,y+h-k],[x,y+k]].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
  let bg='',fg='';
  // honeycomb bits in the diagonal gaps
@@ -1227,14 +1237,14 @@ function mazeHTML(probs,isKey,H){
   if(c<C-1){const j=i+1,y=cy(i),k=i+'-'+j;bg+=`<line class="br" x1="${X(c)+ow}" y1="${y}" x2="${X(c+1)}" y2="${y}"/>`;
    fg+=badge(X(c)+ow+gx/2,y,L[k],Math.max(96,gx+38),isKey&&onP.has(i)&&onP.has(j)&&Math.abs(stepOf[i]-stepOf[j])===1)}
   if(r<R-1){const j=i+C,x=cx(i),k=i+'-'+j;bg+=`<line class="br" x1="${x}" y1="${Y(r)+oh}" x2="${x}" y2="${Y(r+1)}"/>`;
-   fg+=badge(x,Y(r)+oh+gy/2,L[k],Math.min(ow-2*cut+30,140),isKey&&onP.has(i)&&onP.has(j)&&Math.abs(stepOf[i]-stepOf[j])===1)}}
+   fg+=badge(x,Y(r)+oh+gy/2,L[k],150,isKey&&onP.has(i)&&onP.has(j)&&Math.abs(stepOf[i]-stepOf[j])===1)}}
  // octagons
  for(let i=0;i<C*R;i++){const x=X(i%C),y=Y(Math.floor(i/C)),d=4.5;
   bg+=`<polygon class="o1${isKey&&onP.has(i)?' pth':''}" points="${oct(x,y,ow,oh,cut)}"/><polygon class="o2" points="${oct(x+d,y+d,ow-2*d,oh-2*d,cut-d*.586)}"/>`}
  // start + hive
- const s=P[0],f=P[P.length-1],sx=cx(s),fx=cx(f),fy=Y(R-1)+oh;
- bg+=`<line class="br" x1="${sx}" y1="${top-16}" x2="${sx}" y2="${top}"/><path class="br" d="M${sx-6} ${top-8}l6 7 6-7"/>`;
- fg+=`<div class="tag" style="left:${sx}px;top:${top-50}px;transform:translateX(-50%)"><svg class="ic" viewBox="0 0 64 64">${BEE}</svg>START</div>`;
+ const s=P[0],f=P[P.length-1],sx=cx(s),fx=cx(f),fy=Y(R-1)+oh,t0=Y(0);
+ bg+=`<line class="br" x1="${sx}" y1="${t0-16}" x2="${sx}" y2="${t0}"/><path class="br" d="M${sx-6} ${t0-8}l6 7 6-7"/>`;
+ fg+=`<div class="tag" style="left:${sx}px;top:${t0-50}px;transform:translateX(-50%)"><svg class="ic" viewBox="0 0 64 64">${BEE}</svg>START</div>`;
  bg+=`<line class="br" x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy+26}"/>`;
  fg+=badge(fx,fy+26,L.hive,140,isKey);
  const hw=Math.min(140,Math.max(48,plainLen(L.hive)*8+26))/2+6,right=f%C<C/2||C===1;
@@ -1242,10 +1252,10 @@ function mazeHTML(probs,isKey,H){
  // problems
  const gmax=Math.round(Math.min(ow*.68,oh*.6));
  probs.forEach((p,i)=>{const x=X(i%C),y=Y(Math.floor(i/C));
-  fg+=`<div class="oc" ${p.custom||isKey?'':`data-i="${i}" title="Click for a different problem"`} style="left:${x+cut*.5}px;top:${y+cut*.3+5}px;width:${ow-cut}px;height:${oh-cut*.3-14}px">${p.label?`<div class="lbl">${p.label}</div>`:''}<div class="mx${p.label?'':' wordy'}">${p.html}</div></div>`;
+  fg+=`<div class="oc" ${p.custom||isKey?'':`data-i="${i}" title="Click for a different problem"`} style="left:${x+cut*.5+3}px;top:${y+cut*.42+3}px;width:${ow-cut-6}px;height:${oh-cut*.42-12}px">${p.label?`<div class="lbl">${p.label}</div>`:''}<div class="mx${p.label?'':' wordy'}">${p.html}</div></div>`;
   if(isKey){fg+=`<div class="kans" style="left:${x+ow/2}px;top:${y+oh-7}px">${p.short||p.answer||'?'}</div>`;
-   if(onP.has(i))fg+=`<div class="step" style="left:${x+cut*.55}px;top:${y+cut*.55}px">${stepOf[i]}</div>`}});
- return `<div class="mz${Math.min(ow,oh)<150?' small':''}" style="width:${W}px;height:${H}px;--gmax:${gmax}px"><svg class="mzbg" width="${W}" height="${H}">${bg}</svg>${fg}</div>`;
+   if(onP.has(i))fg+=`<div class="step" style="left:${x+cut*.45}px;top:${y+cut*.45}px">${stepOf[i]}</div>`}});
+ return `<div class="mz${sz<112?' small tiny':sz<150?' small':''}" style="width:${W}px;height:${H}px;--gmax:${gmax}px"><svg class="mzbg" width="${W}" height="${H}">${bg}</svg>${fg}</div>`;
 }
 function renderMaze(){
  mzBuild();
@@ -1315,7 +1325,8 @@ function buildUI(){
  document.getElementById('h1t').textContent=mz?'1. Title':'1. Pick a theme';
  document.getElementById('h4t').textContent=(mz?'3':'4')+'. Your own problems';
  document.getElementById('h5t').textContent=(mz?'4':'5')+'. Print';
- document.getElementById('mzsize').value=S.mzSize;
+ {const[c,r]=mzDims();document.getElementById('mzc').value=c;document.getElementById('mzr').value=r;
+  const n=c*r,sz=c*r>=20?'small':c*r>=12?'medium':'large';document.getElementById('mzcount').textContent=`${n} problems · ${sz} octagons`;}
  document.getElementById('title').value=mz?S.mzTitle:S.title;document.getElementById('sub').value=mz?S.mzSub:S.sub;
  S.topics=S.topics.filter(t=>!t.startsWith('bank:')||S.banks[t.slice(5)]);
  const bankIds=Object.keys(S.banks);
@@ -1342,7 +1353,8 @@ function buildUI(){
 document.getElementById('title').oninput=e=>{S[S.mode==='maze'?'mzTitle':'title']=e.target.value;render()};
 document.getElementById('sub').oninput=e=>{S[S.mode==='maze'?'mzSub':'sub']=e.target.value;render()};
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.v)return;S.stash[S.mode]=S.problems;S.mode=b.dataset.v;S.problems=S.stash[S.mode]||[];if(!S.problems.length)makeProblems();else fitCount();buildUI();render()});
-document.getElementById('mzsize').onchange=e=>{S.mzSize=e.target.value;fitCount();S.mzPath=null;render()};
+const setMz=()=>{S.mzSize=document.getElementById('mzc').value+'x'+document.getElementById('mzr').value;fitCount();S.mzPath=null;buildUI();render()};
+document.getElementById('mzc').onchange=setMz;document.getElementById('mzr').onchange=setMz;
 document.getElementById('newpath').onclick=()=>{S.mzPath=null;render()};
 document.getElementById('n').onchange=e=>{S.n=+e.target.value;fitCount();autoPrice();buildUI();render()};
 document.getElementById('r1').onchange=e=>{S.r1=Math.max(1,+e.target.value||50);autoPrice();buildUI();render()};
