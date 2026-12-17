@@ -259,6 +259,9 @@ details.dom .chk input{margin-top:1px;flex:none}
 .allnone{display:flex;gap:6px;margin:0 0 4px}
 .allnone button{border:1px solid #dccfb6;background:#fbf6ec;border-radius:7px;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer}
 /* math bits */
+.cimg{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px}
+.cimg img{width:44px;height:44px;object-fit:contain;border:1px solid #dccfb6;border-radius:6px;background:#fff}
+.cimg button{margin-left:auto;border:0;background:none;color:#a2453c;cursor:pointer;font-size:15px}
 .rad{border-top:1.4px solid currentColor;padding:0 2px 0 1px;margin-left:1px}
 table.tb{border-collapse:collapse;margin:4px auto 0;font-size:13px;font-weight:500}
 table.tb td,table.tb th{border:1.3px solid #111;padding:2px 7px;text-align:center}
@@ -369,6 +372,31 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
     </details>
   </div>
 
+  <div class="card-ui" style="--tape:var(--blush)" id="wdEdit">
+    <h3>Mystery scene</h3>
+    <div id="wdeBuiltin">
+      <p class="hint" style="margin-top:0">This is a built-in mystery. Write your own story, characters, locations and hiding spots. The math, right answers, wrong answers and clues are filled in for you.</p>
+      <button class="btn" id="wdeCopy">✏️ Write my own mystery</button>
+      <p class="hint">It starts as a copy of the mystery you have selected, so you can change as much or as little as you like.</p>
+    </div>
+    <div id="wdeForm">
+      <label class="f" for="wde-title">Mystery name</label><input type="text" id="wde-title">
+      <label class="f" for="wde-icon">Picture</label>
+      <select id="wde-icon"><option value="coffee">Coffee cup</option><option value="frog">Plush frog</option><option value="cookie">Cookie</option><option value="trophy">Trophy</option><option value="calc">Calculator</option><option value="mag">Magnifying glass</option><option value="hat">Detective hat</option><option value="note">Notebook</option><option value="print">Fingerprint</option><option value="feet">Footprints</option></select>
+      <label class="f" for="wde-object">What went missing?</label><input type="text" id="wde-object" placeholder="{owner}'s coffee">
+      <label class="f" for="wde-short">Short name for it</label><input type="text" id="wde-short" placeholder="the coffee">
+      <label class="chk"><input type="checkbox" id="wde-plural"> It's more than one thing (cookies, keys…)</label>
+      <label class="f" for="wde-intro">Opening story</label><textarea id="wde-intro" style="min-height:80px"></textarea>
+      <p class="hint" style="margin-top:4px">Type <b>{owner}</b> to fill in the teacher's name. The directions for solving are added after your story.</p>
+      <label class="f" for="wde-ask">Question above the cross-off chart</label><input type="text" id="wde-ask" placeholder="Who Took {owner}'s Coffee?">
+      <label class="f" for="wde-sus">Suspects (one per line)</label><textarea id="wde-sus"></textarea>
+      <label class="f" for="wde-loc">Locations: name | what the person was doing there</label><textarea id="wde-loc" placeholder="Gym | shooting hoops in the gym"></textarea>
+      <label class="f" for="wde-spot">Hiding spots: name | how it was hidden</label><textarea id="wde-spot" placeholder="Backpack | hidden in a backpack"></textarea>
+      <p class="msg" id="wde-msg"></p>
+      <p class="hint">Clues are built from these, e.g. “Ava <i>was shooting hoops in the gym</i>.” and “The coffee was not <i>hidden in a backpack</i>.” You need at least 4 suspects, 4 locations and 4 hiding spots. Up to 7 of each are used.</p>
+    </div>
+  </div>
+
   <div class="card-ui" style="--tape:var(--mustard)" id="wdCard">
     <h3>3. Case details</h3>
     <label class="f" for="wdowner">Teacher / owner name</label>
@@ -379,7 +407,7 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
     <label class="chk" style="margin-top:10px"><input type="checkbox" id="wdalt"> Alternate-ending page</label>
     <label class="chk"><input type="checkbox" id="wdteach"> Teacher page with answer key</label>
     <button class="btn alt" id="wdexport">⬇️ Download this mystery as .json</button>
-    <p class="hint">Make your own case: download a mystery, edit the names, story and questions, then upload it under “Question banks.”</p>
+    <p class="hint">Save your mystery (with its current problems) as a file to share or back up. Upload it again under “Question banks.”</p>
   </div>
 
   <div class="card-ui" style="--tape:var(--mustard)" id="shopCard">
@@ -397,8 +425,11 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
   <div class="card-ui" style="--tape:var(--lav)">
     <details id="customBox">
       <summary id="h4t">4. Your own problems</summary>
-      <p class="hint" style="margin-top:6px">One per line, with the answer after a bar. These replace the first problems on the sheet (in a maze, the cells from the top-left, row by row).<br><b>Example:</b> Solve: 2x + 5 = 19 | x = 7</p>
+      <p class="hint" style="margin-top:6px">One per line, with the answer after a bar. These replace the first problems on the sheet (in a maze, the cells from the top-left, row by row).<br><b>Example:</b> Solve: 2x + 5 = 19 | x = 7<br>For WhoDunnit you can add your own wrong answers after more bars: <b>Solve: 2x + 5 = 19 | 7 | 12 | −7 | 4</b></p>
       <textarea id="custom" placeholder="Solve: 2x + 5 = 19 | x = 7"></textarea>
+      <label class="f">Add a picture to one of your problems</label>
+      <div class="row2" style="align-items:center"><select id="cimgN"></select><label class="filebtn" style="margin:0;padding:7px">📷 Choose picture<input type="file" id="cimgF" accept="image/*"></label></div>
+      <div id="cimgList"></div>
     </details>
   </div>
 
@@ -1221,7 +1252,20 @@ function fitCount(){
  while(S.problems.length<N)S.problems.push(genOne(pick(sel),seen));
 }
 function customList(){
- return S.custom.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [q,...a]=l.split('|');return{custom:true,label:'',html:esc(q.trim()),answer:esc(a.join('|').trim())}});
+ const imgs=S.customImgs||{};
+ return S.custom.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const [q,a='',...w]=l.split('|').map(x=>x.trim());
+  const pic=imgs[i]?`<img class="qimg" src="${imgs[i]}" alt="">`:'';
+  return{custom:true,label:'',html:esc(q)+pic,answer:safeAns(a),choices:w.filter(Boolean).length?w.filter(Boolean).map(safeAns):null}});
+}
+// shrink a picture so it prints crisply but stays small enough for the browser to remember
+function shrinkImage(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('could not read the file'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('that file is not a picture'));im.onload=()=>{
+ const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(file)})}
+function customImgUI(){
+ const lines=S.custom.split('\n').map(l=>l.trim()).filter(Boolean),sel=document.getElementById('cimgN'),imgs=S.customImgs||{};
+ sel.innerHTML=lines.length?lines.map((l,i)=>`<option value="${i}">Problem ${i+1}: ${esc(l.split('|')[0].slice(0,24))}</option>`).join(''):'<option value="">Type a problem first</option>';
+ document.getElementById('cimgList').innerHTML=Object.keys(imgs).filter(i=>+i<lines.length).map(i=>`<div class="cimg"><img src="${imgs[i]}" alt=""><span>Problem ${+i+1}</span><button data-cimgrm="${i}" title="Remove picture">✕</button></div>`).join('');
+ document.querySelectorAll('[data-cimgrm]').forEach(b=>b.onclick=()=>{delete S.customImgs[b.dataset.cimgrm];customImgUI();render()});
 }
 function effective(){const c=customList();return S.problems.map((p,i)=>i<c.length?c[i]:p)}
 
@@ -1408,15 +1452,16 @@ const unesc=s=>String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quo
 
 function wdNewPlan(){
  const t=WD(),n=wdN(),N=2*(n-1);
- const byName=a=>a.sort((x,y)=>(x.name||x).localeCompare(y.name||y));
- const sus=byName(shuffle([...t.suspects]).slice(0,n)),loc=byName(shuffle([...t.locations]).slice(0,n)),spt=byName(shuffle([...t.spots]).slice(0,n));
+ const pickIdx=list=>shuffle([...list.keys()]).slice(0,n).sort((a,b)=>String(list[a].name||list[a]).localeCompare(String(list[b].name||list[b])));
+ const si=pickIdx(t.suspects),li=pickIdx(t.locations),hi=pickIdx(t.spots);
+ const sus=si.map(i=>t.suspects[i]),loc=li.map(i=>t.locations[i]),spt=hi.map(i=>t.spots[i]);
  const s0=ri(0,n-1),l0=ri(0,n-1),h0=ri(0,n-1);
  const os=shuffle([...Array(n).keys()].filter(i=>i!==s0)),ol=shuffle([...Array(n).keys()].filter(i=>i!==l0));
  const alibis=os.map((s,i)=>({t:'a',s,l:ol[i]})),hides=[...Array(n).keys()].filter(i=>i!==h0).map(h=>({t:'h',h}));
  const swap=pick(alibis);                       // the clue that flips for the alternate ending
  const rest=shuffle([...alibis.filter(a=>a!==swap),...hides]);
  const correct=[...rest,swap];                  // last problem carries the swappable clue
- return {v:WDV,theme:S.wdTheme,n,N,sus:sus.map(x=>x),loc,spt,s0,l0,h0,s1:swap.s,l1:swap.l,correct,alt:{t:'a',s:s0,l:l0}};
+ return {v:WDV,theme:S.wdTheme,n,N,si,li,hi,sus,loc,spt,s0,l0,h0,s1:swap.s,l1:swap.l,correct,alt:{t:'a',s:s0,l:l0}};
 }
 const clueKey=c=>c.t==='a'?`a${c.s}-${c.l}`:`h${c.h}`;
 function clueText(pl,c){const t=WD();return c.t==='a'?`${pl.sus[c.s]} was ${pl.loc[c.l].doing}.`:`${fill(t.subject,t)} ${t.verb||'was'} not ${pl.spt[c.h].clue}.`}
@@ -1439,7 +1484,9 @@ function wdChoices(p,avoidAll){
  return out;
 }
 function wdBuild(force){
- if(force||!S.wdPlan||S.wdPlan.v!==WDV||S.wdPlan.theme!==S.wdTheme||S.wdPlan.n!==wdN())S.wdPlan=wdNewPlan();
+ {const t=WD(),p=S.wdPlan,ok=p&&p.si&&p.si.every(i=>i<t.suspects.length)&&p.li.every(i=>i<t.locations.length)&&p.hi.every(i=>i<t.spots.length);
+  if(force||!ok||p.v!==WDV||p.theme!==S.wdTheme||p.n!==wdN())S.wdPlan=wdNewPlan();
+  else{p.sus=p.si.map(i=>t.suspects[i]);p.loc=p.li.map(i=>t.locations[i]);p.spt=p.hi.map(i=>t.spots[i])}}
  const pl=S.wdPlan,probs=effective(),ans=probs.map(p=>p.short||p.answer||'?');
  const sig=JSON.stringify([pl.correct.map(clueKey),ans.map(norm),probs.map(p=>(p.choices||[]).join('|'))]);
  if(S.wdSig===sig&&S.wdOpts)return;
@@ -1512,6 +1559,53 @@ function addMystery(obj,name){
  S.wdPlan=null;S.wdSig=null;
  return `mystery “${title}”${extra}`;
 }
+const atFrom=(phrase,name,preps)=>{const m=String(phrase).match(new RegExp('\\b(?:'+preps+')\\b.*$','i'));return m?m[0].replace(/^into\b/i,'in').replace(/^inside of\b/i,'inside'):'in the '+name.toLowerCase()};
+const locLine=x=>`${x.name} | ${x.doing}`,spotLine=x=>`${x.name} | ${x.clue}`;
+function wdParse(){
+ const g=id=>document.getElementById(id).value,lines=v=>[...new Set(v.split('\n').map(l=>l.trim()).filter(Boolean))];
+ const sus=lines(g('wde-sus')).map(l=>l.split('|')[0].trim()).filter(Boolean);
+ const locs=lines(g('wde-loc')).map(l=>{const[n,d]=l.split('|').map(x=>(x||'').trim());return n?L_(n,d||('seen in the '+n.toLowerCase()),atFrom(d||'','' +n,'in|at|on|near|inside|outside|behind|by')):null}).filter(Boolean);
+ const spots=lines(g('wde-spot')).map(l=>{const[n,c,a]=l.split('|').map(x=>(x||'').trim());return n?H_(n,c||('hidden in the '+n.toLowerCase()),a||atFrom(c||'',n,'in|into|inside|under|behind|beneath|on|at|near')):null}).filter(Boolean);
+ return {sus,locs,spots};
+}
+function wdEditorFill(){
+ const t=WD();const v=(id,x)=>{const el=document.getElementById(id);if(document.activeElement!==el)el.value=x};
+ v('wde-title',t.title||'');document.getElementById('wde-icon').value=t.icon||'mag';v('wde-object',t.object||'');v('wde-short',t.short||'');
+ document.getElementById('wde-plural').checked=t.verb==='were';v('wde-intro',t.intro||t.story||'');v('wde-ask',t.ask||'');
+ v('wde-sus',t.suspects.join('\n'));v('wde-loc',t.locations.map(locLine).join('\n'));v('wde-spot',t.spots.map(spotLine).join('\n'));wdEditorMsg();
+}
+function wdEditorMsg(){const t=WD(),c=[t.suspects.length,t.locations.length,t.spots.length],m=document.getElementById('wde-msg');
+ const low=[['suspects',c[0]],['locations',c[1]],['hiding spots',c[2]]].filter(([,k])=>k<4);
+ if(low.length){m.className='msg bad';m.textContent='Add at least 4 '+low.map(x=>x[0]).join(', ')+' (the sheet keeps using your last complete list until then).'}
+ else{m.className='msg good';m.textContent=`${c[0]} suspects · ${c[1]} locations · ${c[2]} hiding spots — up to ${Math.min(7,...c)} of each can be used.`}}
+let wdEditTimer=null;
+function wdEditorInput(){
+ const t=WD();if(!t.custom)return;
+ const g=id=>document.getElementById(id).value;
+ t.title=g('wde-title').trim()||'My Mystery';t.tile=t.title;t.icon=g('wde-icon');t.object=g('wde-object').trim()||'the missing item';
+ t.short=g('wde-short').trim()||t.object;const pl=document.getElementById('wde-plural').checked;t.verb=pl?'were':'was';t.pronoun=pl?'them':'it';
+ t.subject=cap(t.short);t.intro=g('wde-intro').trim();t.story='';t.ask=g('wde-ask').trim()||'Whodunnit?';
+ S.wdTitle=t.title;document.getElementById('title').value=t.title;
+ const p=wdParse();
+ // lists only change once they are complete, so a half-typed list never breaks the printable sheet
+ if(p.sus.length>=4)t.suspects=p.sus;if(p.locs.length>=4)t.locations=p.locs;if(p.spots.length>=4)t.spots=p.spots;
+ const m=document.getElementById('wde-msg');
+ const low=[['suspects',p.sus.length],['locations',p.locs.length],['hiding spots',p.spots.length]].filter(([,k])=>k<4);
+ if(low.length){m.className='msg bad';m.textContent='Add at least 4 '+low.map(x=>x[0]).join(', ')+' (the sheet keeps using your last complete list until then).'}else wdEditorMsg();
+ const nb=document.querySelector(`[data-wd="${S.wdTheme}"]`);if(nb){const tx=[...nb.childNodes].find(x=>x.nodeType===3);if(tx)tx.textContent=t.title;const sv=nb.querySelector('svg');if(sv)sv.innerHTML=IC[t.icon]||IC.mag}
+ [...document.getElementById('wdn').options].forEach(o=>o.disabled=+o.value>wdMax());
+ const before=NUM();if(wdN()*2-2!==S.problems.length||before!==S.problems.length)fitCount();
+ clearTimeout(wdEditTimer);wdEditTimer=setTimeout(()=>render(),120);
+}
+function wdCopyToCustom(){
+ const t=WD(),base=JSON.parse(JSON.stringify(t));
+ const id='c-my-'+Date.now().toString(36);
+ base.custom=true;base.title=(t.custom?t.title+' (copy)':'My '+t.title.replace(/^The /,''));base.tile=base.title;delete base.story;
+ if(!base.intro)base.intro=t.story||'';
+ S.wdCustom=S.wdCustom||{};S.wdCustom[id]=base;S.wdTheme=id;S.wdTitle=base.title;S.wdPlan=null;
+ buildUI();render();
+ const f=document.getElementById('wde-title');f.focus();f.select();
+}
 function wdExport(){
  const t=WD(),probs=effective(),pl=S.wdPlan;
  const o={type:'mystery',title:S.wdTitle||t.title,subtitle:S.wdSub||'',owner:S.wdOwner||t.owner||'',icon:t.icon,object:t.object,short:t.short,subject:t.subject,verb:t.verb,pronoun:t.pronoun,ask:t.ask,intro:t.intro,
@@ -1578,7 +1672,9 @@ function buildUI(){
    S.wdPlan=null;fitCount();buildUI();render()});
   document.getElementById('wdowner').value=S.wdOwner||'';document.getElementById('wdn').value=wdN();
   [...document.getElementById('wdn').options].forEach(o=>o.disabled=+o.value>wdMax());
-  document.getElementById('wdalt').checked=!!S.wdAlt;document.getElementById('wdteach').checked=!!S.wdTeacher;}
+  document.getElementById('wdalt').checked=!!S.wdAlt;document.getElementById('wdteach').checked=!!S.wdTeacher;
+  const cu=!!WD().custom;show('wdeBuiltin',!cu);show('wdeForm',cu);if(cu)wdEditorFill();}
+ show('wdEdit',wd);
  document.getElementById('h1t').textContent=wd?'1. Pick a mystery':mz?'1. Title':'1. Pick a theme';
  document.getElementById('h4t').textContent=(mz?'3':'4')+'. Your own problems';
  if(wd)document.getElementById('h4t').textContent='4. Your own problems';
@@ -1604,7 +1700,7 @@ function buildUI(){
  document.getElementById('shop').innerHTML=S.names.map((n,i)=>`<div class="shoprow"><input type="text" data-name="${i}" value="${esc(n)}"><div class="pr"><input type="number" min="0" step="5" data-price="${i}" value="${S.prices[i]}"></div></div>`).join('');
  document.querySelectorAll('[data-name]').forEach(el=>el.oninput=()=>{S.names[+el.dataset.name]=el.value;render()});
  document.querySelectorAll('[data-price]').forEach(el=>el.oninput=()=>{S.prices[+el.dataset.price]=Math.max(0,+el.value||0);render()});
- document.getElementById('custom').value=S.custom;if(S.custom)document.getElementById('customBox').open=true;
+ document.getElementById('custom').value=S.custom;if(S.custom)document.getElementById('customBox').open=true;customImgUI();
  document.getElementById('key').checked=S.key;
 }
 
@@ -1616,6 +1712,9 @@ document.getElementById('wdnew').onclick=()=>{S.wdPlan=null;render()};
 document.getElementById('wdalt').onchange=e=>{S.wdAlt=e.target.checked;render()};
 document.getElementById('wdteach').onchange=e=>{S.wdTeacher=e.target.checked;render()};
 document.getElementById('wdexport').onclick=()=>wdExport();
+document.getElementById('wdeCopy').onclick=()=>wdCopyToCustom();
+['wde-title','wde-object','wde-short','wde-intro','wde-ask','wde-sus','wde-loc','wde-spot'].forEach(id=>document.getElementById(id).oninput=wdEditorInput);
+['wde-icon','wde-plural'].forEach(id=>document.getElementById(id).onchange=wdEditorInput);
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.v)return;S.stash[S.mode]=S.problems;S.mode=b.dataset.v;S.problems=S.stash[S.mode]||[];if(!S.problems.length)makeProblems();else fitCount();buildUI();render()});
 const setMz=()=>{S.mzSize=document.getElementById('mzc').value+'x'+document.getElementById('mzr').value;fitCount();S.mzPath=null;buildUI();render()};
 document.getElementById('mzc').onchange=setMz;document.getElementById('mzr').onchange=setMz;
@@ -1625,7 +1724,9 @@ document.getElementById('r1').onchange=e=>{S.r1=Math.max(1,+e.target.value||50);
 document.getElementById('r2').onchange=e=>{S.r2=Math.max(0,+e.target.value||0);render()};
 document.getElementById('regen').onclick=()=>{makeProblems();render()};
 document.getElementById('autoprice').onclick=()=>{autoPrice();buildUI();render()};
-document.getElementById('custom').oninput=e=>{S.custom=e.target.value;render()};
+document.getElementById('custom').oninput=e=>{S.custom=e.target.value;customImgUI();render()};
+document.getElementById('cimgF').onchange=async e=>{const f=e.target.files[0];e.target.value='';const n=document.getElementById('cimgN').value;if(!f||n==='')return;
+ try{S.customImgs=S.customImgs||{};S.customImgs[n]=await shrinkImage(f);customImgUI();render()}catch(err){alert('Could not add that picture: '+err.message)}};
 document.getElementById('key').onchange=e=>{S.key=e.target.checked;render()};
 document.getElementById('print').onclick=()=>{
  // Previews that embed this page (like a file preview inside a chat or editor) often block printing,

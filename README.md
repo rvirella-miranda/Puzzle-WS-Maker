@@ -23,3 +23,7 @@ For mazes, a long answer can include a `short` version to show on the maze paths
 Upload a mystery `.json` under **Question banks** (or type `mysteries/unit-4-coffee-caper.json` and click Load).
 A mystery file has `suspects`, `locations` (`name`, `doing`), `hidingSpots` (`name`, `clue`, `at`), story text, and optional `questions`
 (`text`, `answer`, `choices` = three wrong answers). Use **Download this mystery as .json** in the app to get a ready-made example.
+
+Or write a mystery right in the app: pick WhoDunnit, click **Write my own mystery**, and fill in the story, suspects, locations and hiding spots. The problems, answers, wrong answers and clues are generated for you.
+
+Your own typed problems can include wrong answers (`question | answer | wrong | wrong | wrong`) and a picture (Add a picture to one of your problems).
