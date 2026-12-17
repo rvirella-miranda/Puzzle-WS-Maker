@@ -192,6 +192,59 @@ table.key .qimg{max-height:80px;margin:4px 0 0}
 .mz .tag.decoy{opacity:.35}
 .keypath{font-size:13px;line-height:1.5;margin:0 0 8px;text-align:center}
 
+/* ===== whodunnit ===== */
+.wdhead{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.wdhead .wdic{width:50px;height:50px;flex:none}
+.wdic *,.wdnumic *{fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wdhead>div{text-align:center}
+.wt.wdt{font-size:44px;letter-spacing:3px;margin:0}
+.wdcase{font-family:'Luckiest Guy',Verdana,sans-serif;font-size:22px;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.wdsub{align-self:center;border:2px solid #111;border-radius:20px;padding:3px 18px;font-size:14px;margin:6px 0 8px;text-align:center}
+.wdstory{border:2px solid #111;border-radius:18px;padding:9px 14px;font-size:13px;line-height:1.4;margin-bottom:4px}
+.wdgrid{gap:16px 14px!important}
+.wdgrid .pc{text-align:left;padding:22px 12px 50px;min-height:0}
+.wdgrid .pc .gr{max-width:var(--gmax)!important}
+.wdgrid .pc .mx{font-weight:500;font-size:15px}
+.wdgrid .pc .mx.wordy{font-size:13.5px}
+.wdgrid .pc .lbl{font-size:13.5px}
+.wdgrid .pc .gr{margin-left:0}
+.pc .wdans{justify-content:flex-start;align-items:flex-end;gap:6px;font-size:12px;border:0;border-radius:0;height:26px;padding:0 4px 5px}
+.pc .wdans i{flex:1;width:auto}
+.wdfoot{align-self:center;margin-top:auto;border:2px solid #111;border-radius:14px;padding:5px 22px;font-family:'Luckiest Guy',Verdana,sans-serif;letter-spacing:1px;font-size:17px}
+.wdchart{border:2px solid #111;border-radius:22px;padding:8px 16px 12px;margin-top:14px}
+.wdchart h2{font-family:'Luckiest Guy',Verdana,sans-serif;font-weight:400;font-size:25px;letter-spacing:1px;text-align:center;margin:0 0 6px}
+.wdcols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.wdcols>div+div{border-left:1.5px dashed #999;padding-left:14px}
+.wdpill{display:inline-block;background:#111;color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600;margin-bottom:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdbox{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:4px 0}
+.wdbox span{width:13px;height:13px;border:1.6px solid #111;border-radius:2px;flex:none}
+.wdcluelist{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.wdclue{border:2px solid #111;border-radius:20px;padding:10px 14px 12px}
+.wdq{display:flex;gap:12px;align-items:flex-start;border-bottom:1.5px dashed #888;padding-bottom:8px;margin-bottom:8px}
+.wdnum{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdqt{flex:1}
+.wdqt .lbl{font-size:13px}
+.wdqt .mx{font-size:15px;font-weight:600}
+.wdqt .mx.wordy{font-size:13.5px;font-weight:400}
+.wdqt .gr{max-width:130px!important;margin:4px 0 0}
+.wdqt .qimg{max-height:110px;margin:4px 0 0}
+.wdopts{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.wdo{display:flex;gap:9px;align-items:flex-start}
+.wdo .let{width:26px;height:26px;border:2px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.wdo .oa{font-weight:700;font-size:14.5px}
+.wdo .oc{font-size:12.5px;line-height:1.3}
+.wdtg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.wdtbox,.wdsol{border:2px solid #111;border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.4}
+.wdtbox ol{margin:4px 0 0;padding-left:18px}
+.wdtbox p{margin:2px 0 6px}
+.wdtip{font-style:italic}
+.wdsol p{font-size:15px;font-weight:600;margin:4px 0}
+.wdsol small{font-size:11.5px}
+.wdaltsol{margin-top:14px;border-style:dashed}
+.wdkey td{font-size:13px}
+.wdkey tr.altrow td{border-top:2px dashed #111}
+@media screen{.wdgrid .pc[data-i]:hover .rr{display:block}}
+
 /* topic picker */
 details.dom{border:1.5px solid #e2d6bf;border-radius:10px;margin:5px 0;background:#fff;padding:0 8px}
 details.dom summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;font-size:13.5px;font-weight:600}
@@ -255,12 +308,13 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
 
   <div class="card-ui" style="--tape:var(--mustard)">
     <h3>Worksheet type</h3>
-    <div class="seg" id="mode"><button data-v="shop">🛍️ Earn &amp; Shop</button><button data-v="maze">🐝 Bee Maze</button></div>
+    <div class="seg" id="mode"><button data-v="shop">🛍️ Earn &amp; Shop</button><button data-v="maze">🐝 Bee Maze</button><button data-v="mystery">🔎 WhoDunnit</button></div>
   </div>
 
   <div class="card-ui" style="--tape:var(--sage)">
     <h3 id="h1t">1. Pick a theme</h3>
     <div class="themes" id="themes"></div>
+    <div class="themes" id="wdThemes"></div>
     <label class="f" for="title">Title</label>
     <input type="text" id="title">
     <label class="f" for="sub">Subtitle</label>
@@ -309,9 +363,23 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
     "image": "images/triangle.png" }
  ]
 }</pre>
+<p class="hint">For WhoDunnit, a question can list its wrong answer choices: <b>"choices": ["2", "−3/2", "−2/3"]</b>. A whole mystery file also has <b>"suspects"</b>, <b>"locations"</b> and <b>"hidingSpots"</b>; use “Download this mystery as .json” to get a ready-made example.</p>
 <p class="hint">For mazes, long answers can add a short version for the path labels: <b>"short": "(x−5, y−3)"</b>.</p>
 <p class="hint">Graph extras: <b>"functions": ["x^2 - 4"]</b>, <b>"segments"</b>, <b>"polygons"</b>, points with a name like <b>[3,-2,"A"]</b>, and <b>"numbers": 2</b> to label every 2nd grid line. “level” (1–3) is optional and matches Easy / Medium / Hard.</p>
     </details>
+  </div>
+
+  <div class="card-ui" style="--tape:var(--mustard)" id="wdCard">
+    <h3>3. Case details</h3>
+    <label class="f" for="wdowner">Teacher / owner name</label>
+    <input type="text" id="wdowner">
+    <label class="f" for="wdn">Suspects, locations &amp; hiding spots</label>
+    <select id="wdn"><option value="4">4 of each (6 problems)</option><option value="5">5 of each (8 problems)</option><option value="6">6 of each (10 problems)</option><option value="7">7 of each (12 problems)</option></select>
+    <button class="btn alt" id="wdnew" style="background:var(--mustard)">🔍 New culprit &amp; clues</button>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="wdalt"> Alternate-ending page</label>
+    <label class="chk"><input type="checkbox" id="wdteach"> Teacher page with answer key</label>
+    <button class="btn alt" id="wdexport">⬇️ Download this mystery as .json</button>
+    <p class="hint">Make your own case: download a mystery, edit the names, story and questions, then upload it under “Question banks.”</p>
   </div>
 
   <div class="card-ui" style="--tape:var(--mustard)" id="shopCard">
@@ -1045,7 +1113,7 @@ const THEMES={
 
 /* ===================== state ===================== */
 const KEY='earnShopWorksheets-v1';
-let S={theme:'room',title:'',sub:'',topics:['oneStep','twoStep','decimals','wordEq'],diff:2,n:10,r1:50,r2:25,names:null,prices:null,custom:'',key:true,problems:[],banks:{},mode:'shop',mzSize:'3x4',mzTitle:'Bee-Line Maze',mzSub:'Buzz your way home to the hive',stash:{}};
+let S={theme:'room',title:'',sub:'',topics:['oneStep','twoStep','decimals','wordEq'],diff:2,n:10,r1:50,r2:25,names:null,prices:null,custom:'',key:true,problems:[],banks:{},mode:'shop',mzSize:'3x4',mzTitle:'Bee-Line Maze',mzSub:'Buzz your way home to the hive',stash:{},wdTheme:'coffee',wdTitle:'The Coffee Caper',wdSub:'Math Mystery',wdOwner:'Mrs. Miranda',wdN:6,wdAlt:true,wdTeacher:true,wdCustom:{}};
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)S={...S,...saved}}catch(e){}
 if(!S.banks)S.banks={};if(!S.stash)S.stash={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){bankMsg('Saved banks are too big for the browser to remember after a refresh. Tip: host pictures as files on GitHub instead of embedding them.','bad')}};
@@ -1092,13 +1160,14 @@ function graphSVG(g){
 function bankMsg(t,cls=''){const el=document.getElementById('bankmsg');if(el){el.textContent=t;el.className='msg '+cls}}
 function bankQ(id,seen){
  const b=S.banks[id],all=b.questions.map((q,i)=>[q,i]),used=([,i])=>seen&&seen.has(id+'#'+i),lv=([q])=>q.level==null||+q.level===S.diff;
- const pool=[all.filter(x=>lv(x)&&!used(x)),all.filter(x=>!used(x)),all].find(a=>a.length);
- const [q,qi]=pick(pool);let html=q.text?`<div class="${q.label?'qt':''}">${q.text}</div>`:'';
+ const pool=(b.ordered?[all.filter(x=>!used(x)),all]:[all.filter(x=>lv(x)&&!used(x)),all.filter(x=>!used(x)),all]).find(a=>a.length);
+ const [q,qi]=b.ordered?pool[0]:pick(pool);let html=q.text?`<div class="${q.label?'qt':''}">${q.text}</div>`:'';
  if(q.graph)html+=graphSVG(q.graph);
  if(q.image)html+=`<img class="qimg" src="${esc(q.image)}" alt="">`;
- return {label:q.label||'',html,answer:esc(q.answer??''),short:q.short?esc(q.short):'',plain:'',kind:'bank',key:id+'#'+qi};
+ return {label:q.label||'',html,answer:safeAns(q.answer??''),short:q.short?safeAns(q.short):'',choices:Array.isArray(q.choices)?q.choices.map(safeAns):null,plain:'',kind:'bank',key:id+'#'+qi};
 }
 function addBank(obj,name,baseURL){
+ if(obj&&!Array.isArray(obj)&&(obj.type==='mystery'||obj.suspects))return addMystery(obj,name);
  const qs=Array.isArray(obj)?obj:obj&&obj.questions;
  if(!Array.isArray(qs)||!qs.length)throw new Error('no "questions" list found');
  const questions=qs.filter(q=>q&&(q.text||q.graph||q.image)).map(q=>{const c={...q};
@@ -1106,7 +1175,7 @@ function addBank(obj,name,baseURL){
  if(!questions.length)throw new Error('each question needs text, a graph, or an image');
  const title=(!Array.isArray(obj)&&obj.title)||name.replace(/\.json$/i,'');
  const id=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'bank';
- S.banks[id]={title,questions};
+ S.banks[id]={title,questions,ordered:!!(obj&&obj.ordered)};
  if(!S.topics.includes('bank:'+id))S.topics.push('bank:'+id);
  return `${title} (${questions.length} questions)`;
 }
@@ -1142,13 +1211,13 @@ function genOne(topic,seen){
  if(seen)seen.add(pk(p));p.topic=topic;return p;
 }
 function makeProblems(){
- const sel=S.topics.length?S.topics:['oneStep'];const order=[];
+ const sel=S.mode==='mystery'?wdTopics():S.topics.length?S.topics:['oneStep'];const order=[];
  const N=NUM();while(order.length<N)order.push(...shuffle([...sel]));order.length=N;
  const seen=new Set();S.problems=order.map(t=>genOne(t,seen));S.mzPath=null;
 }
 function fitCount(){
  const N=NUM();if(S.problems.length>N)S.problems=S.problems.slice(0,N);
- const sel=S.topics.length?S.topics:['oneStep'];const seen=new Set(S.problems.map(pk));
+ const sel=S.mode==='mystery'?wdTopics():S.topics.length?S.topics:['oneStep'];const seen=new Set(S.problems.map(pk));
  while(S.problems.length<N)S.problems.push(genOne(pick(sel),seen));
 }
 function customList(){
@@ -1158,7 +1227,7 @@ function effective(){const c=customList();return S.problems.map((p,i)=>i<c.lengt
 
 /* ===================== bee maze ===================== */
 const mzDims=()=>(S.mzSize||'3x4').split('x').map(Number);
-function NUM(){if(S.mode!=='maze')return S.n;const[c,r]=mzDims();return c*r}
+function NUM(){if(S.mode==='mystery')return 2*(wdN()-1);if(S.mode!=='maze')return S.n;const[c,r]=mzDims();return c*r}
 const norm=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,'').replace(/−/g,'-').toLowerCase();
 const plainLen=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,'x').length;
 const BEE='<ellipse cx="36" cy="38" rx="15" ry="10.5"/><path d="M31 28.3c-2.6 6.4-2.6 13 0 19.4M39.5 27.8c-2.6 6.7-2.6 13.7 0 20.4M51 38h6"/><circle cx="17" cy="36" r="7"/><circle cx="15" cy="34.5" r=".9"/><ellipse cx="31" cy="20" rx="6" ry="9.5" transform="rotate(-25 31 20)"/><ellipse cx="42" cy="20" rx="5.5" ry="9" transform="rotate(18 42 20)"/><path d="M14 30c-2-5-5-7-9-7M18 29.5c0-5-1-8-4-10.5"/>';
@@ -1189,6 +1258,7 @@ function distract(base,avoid,pool){
   if(/^[a-z(]/i.test(after)&&Math.abs(nv)<=1)continue;
   if(/\/\s*$/.test(before)&&nv<=0)continue;
   if(nv<0&&/[+−\-/]\s*$/.test(before))continue;
+  if(nv<=0&&/\$\s*$/.test(before))continue;
   if(nv===0&&/[+−\-]\s*$/.test(before))continue;
   const out=before+(nv<0?'−':'')+Math.abs(nv)+after,fm=norm(out).match(/^-?(\d+)\/(\d+)$/);
   if(fm&&(fm[1]===fm[2]||fm[2]==='1'))continue;
@@ -1283,6 +1353,174 @@ function renderMaze(){
  fit();save();
 }
 
+/* ===================== whodunnit mysteries ===================== */
+const IC={
+ mag:'<circle cx="26" cy="26" r="15"/><circle cx="26" cy="26" r="10" style="stroke-width:1.2"/><path d="M37 37l16 16" style="stroke-width:5"/>',
+ hat:'<path d="M8 42c2-16 14-26 24-26s22 10 24 26z"/><path d="M4 44h56"/><path d="M32 16v26M20 22c4 6 4 14 2 20M44 22c-4 6-4 14-2 20"/><path d="M28 16l-6-6M36 16l6-6"/>',
+ print:'<path d="M20 48c-4-12-2-26 12-28 14 2 16 16 12 28"/><path d="M26 50c-3-10-2-20 6-21 8 1 9 11 6 21"/><path d="M32 52c-1-6 0-12 0-16"/><path d="M15 40c-2-12 2-26 17-29 15 3 19 17 17 29"/>',
+ feet:'<ellipse cx="18" cy="22" rx="6" ry="9" transform="rotate(-12 18 22)"/><circle cx="15" cy="36" r="4"/><ellipse cx="42" cy="34" rx="6" ry="9" transform="rotate(12 42 34)"/><circle cx="45" cy="48" r="4"/>',
+ note:'<rect x="14" y="10" width="36" height="46" rx="3"/><path d="M20 22h24M20 30h24M20 38h18M20 46h12"/><path d="M18 6v8M26 6v8M34 6v8M42 6v8"/>',
+ coffee:'<path d="M18 18h28l-3.5 38h-21z"/><rect x="15" y="11" width="34" height="7" rx="2"/><path d="M20 30h24M21.2 44h21.6"/><path d="M27 6c-2 2 2 3 0 5M35 6c-2 2 2 3 0 5"/>',
+ frog:'<ellipse cx="32" cy="42" rx="20" ry="15"/><circle cx="21" cy="22" r="7"/><circle cx="43" cy="22" r="7"/><circle cx="21" cy="22" r="2.5" style="fill:#111"/><circle cx="43" cy="22" r="2.5" style="fill:#111"/><path d="M23 42c5 5 13 5 18 0"/><path d="M16 54c-4 2-8 2-10 0M48 54c4 2 8 2 10 0"/>',
+ cookie:'<circle cx="32" cy="32" r="22"/><circle cx="24" cy="24" r="2.8" style="fill:#111"/><circle cx="38" cy="22" r="2.4" style="fill:#111"/><circle cx="40" cy="38" r="3" style="fill:#111"/><circle cx="26" cy="40" r="2.4" style="fill:#111"/><circle cx="32" cy="31" r="2" style="fill:#111"/><path d="M48 16l4-3M51 22l5-1"/>',
+ trophy:'<path d="M20 10h24v12a12 12 0 0 1-24 0z"/><path d="M20 14h-7a7 7 0 0 0 9 11M44 14h7a7 7 0 0 1-9 11"/><path d="M32 34v9"/><rect x="24" y="43" width="16" height="5"/><rect x="19" y="48" width="26" height="7" rx="1"/><path d="M32 15l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" style="stroke-width:1.2"/>',
+ calc:'<rect x="16" y="7" width="32" height="50" rx="4"/><rect x="21" y="12" width="22" height="10" rx="1"/><circle cx="24" cy="30" r="2.4"/><circle cx="32" cy="30" r="2.4"/><circle cx="40" cy="30" r="2.4"/><circle cx="24" cy="39" r="2.4"/><circle cx="32" cy="39" r="2.4"/><circle cx="40" cy="39" r="2.4"/><circle cx="24" cy="48" r="2.4"/><circle cx="32" cy="48" r="2.4"/><rect x="37.6" y="45.6" width="4.8" height="4.8" rx="1"/>',
+};
+const L_=(name,doing,at)=>({name,doing,at:at||'in the '+name.toLowerCase()});
+const H_=(name,clue,at)=>({name,clue,at});
+const WD_THEMES={
+ coffee:{tile:'Coffee Caper',icon:'coffee',title:'The Coffee Caper',owner:'Mrs. Miranda',object:"{owner}'s coffee",short:'the coffee',subject:'The coffee',verb:'was',pronoun:'it',
+  ask:"Who Took {owner}'s Coffee?",intro:'{owner} set a fresh coffee on the desk, turned around to greet students, and poof — it disappeared!',
+  suspects:['Ava','Ben','Chloe','Diego','Emma','Finn','Grace'],
+  locations:[L_('Art Room','sketching in the art room'),L_('Cafeteria','chatting in the cafeteria'),L_('Computer Lab','working in the computer lab'),L_('Courtyard','hanging out in the courtyard'),L_('Gym','practicing in the gym'),L_('Library','shelving books in the library'),L_('Music Room','tuning a guitar in the music room')],
+  spots:[H_('Backpack','hidden in a backpack','in a backpack'),H_('Locker','tucked into a locker','in a locker'),H_('Lunch Bag','sealed in a lunch bag','in a lunch bag'),H_('Mini Fridge','stashed in the mini fridge','in the mini fridge'),H_('Supply Closet','left in the supply closet','in the supply closet'),H_('Travel Mug','poured into a travel mug','in a travel mug'),H_('Desk Drawer','slipped into a desk drawer','in a desk drawer')]},
+ mascot:{tile:'Missing Mascot',icon:'frog',title:'The Missing Mascot',owner:'Mr. Patel',object:'Hopper, the class mascot',short:'Hopper',subject:'Hopper',verb:'was',pronoun:'him',
+  ask:'Who Took Hopper the Mascot?',intro:"Hopper, the plush frog who cheers on {owner}'s class, sat on the shelf all morning. After the fire drill, the shelf was empty!",
+  suspects:['Jada','Kai','Leo','Maya','Noah','Olivia','Priya'],
+  locations:[L_('Band Room','tuning instruments in the band room'),L_('Auditorium','rehearsing lines in the auditorium'),L_('Science Lab','cleaning beakers in the science lab'),L_('Front Office','dropping off forms at the front office','at the front office'),L_('Bus Loop','waiting at the bus loop','at the bus loop'),L_('Media Center','checking out books in the media center'),L_('Track','running laps on the track','on the track')],
+  spots:[H_('Costume Trunk','stuffed into the costume trunk','in the costume trunk'),H_('Trophy Case','propped up in the trophy case','in the trophy case'),H_('Gym Bag','zipped into a gym bag','in a gym bag'),H_('Lost and Found','buried in the lost and found','in the lost and found'),H_('Recycling Bin','hidden under the recycling bin','under the recycling bin'),H_('Prop Closet','shoved into the prop closet','in the prop closet'),H_('Bookshelf','tucked behind a bookshelf','behind a bookshelf')]},
+ cookies:{tile:'Cookie Crumble',icon:'cookie',title:'The Cookie Crumble',owner:'Ms. Johnson',object:'the bake-sale cookies',short:'the cookies',subject:'The cookies',verb:'were',pronoun:'them',
+  ask:'Who Took the Bake-Sale Cookies?',intro:'The student council left a tray of bake-sale cookies with {owner} before lunch. When the bell rang, only crumbs were left!',
+  suspects:['Ruby','Sam','Theo','Uma','Victor','Willow','Xavier'],
+  locations:[L_('Hallway','taping up posters in the hallway'),L_('Gym','shooting hoops in the gym'),L_('Art Room','painting in the art room'),L_('Library','studying in the library'),L_('Cafeteria','wiping tables in the cafeteria'),L_("Nurse's Office","resting in the nurse's office"),L_('Courtyard','watering plants in the courtyard')],
+  spots:[H_('Pizza Box','stacked in a pizza box','in a pizza box'),H_('Cubby','stuffed in a cubby','in a cubby'),H_('Lunchbox','packed in a lunchbox','in a lunchbox'),H_('Backpack','zipped into a backpack','in a backpack'),H_("Teachers' Lounge","hidden in the teachers' lounge","in the teachers' lounge"),H_('Cookie Jar','dropped back in the cookie jar','in the cookie jar'),H_('Coat Pocket','tucked into a coat pocket','in a coat pocket')]},
+ trophy:{tile:'Trophy Heist',icon:'trophy',title:'The Trophy Heist',owner:'Coach Rivera',object:'the Math Bowl trophy',short:'the trophy',subject:'The trophy',verb:'was',pronoun:'it',
+  ask:'Who Took the Math Bowl Trophy?',intro:"{owner}'s team just won the Math Bowl, and the shiny trophy sat at the front of the room. The next morning, it was gone!",
+  suspects:['Amir','Bella','Carlos','Dana','Eli','Fatima','Gus'],
+  locations:[L_('Robotics Lab','testing robots in the robotics lab'),L_('Gym','setting up chairs in the gym'),L_('Band Room','practicing drums in the band room'),L_('Office','making copies in the office'),L_('Library','returning books in the library'),L_('Cafeteria','eating breakfast in the cafeteria'),L_('Parking Lot','helping with drop-off in the parking lot')],
+  spots:[H_('Equipment Room','stored in the equipment room','in the equipment room'),H_('Instrument Case','packed in an instrument case','in an instrument case'),H_('Locker','locked in a locker','in a locker'),H_('Display Case','swapped into the display case','in the display case'),H_('Storage Bin','buried in a storage bin','in a storage bin'),H_('Duffel Bag','zipped into a duffel bag','in a duffel bag'),H_('Filing Cabinet','hidden in a filing cabinet','in a filing cabinet')]},
+ calc:{tile:'Calculator Caper',icon:'calc',title:'The Calculator Caper',owner:'Mr. Nguyen',object:"{owner}'s golden calculator",short:'the calculator',subject:'The calculator',verb:'was',pronoun:'it',
+  ask:"Who Took {owner}'s Golden Calculator?",intro:"{owner}'s golden calculator is famous — it never gets an answer wrong. During passing period, it vanished from the desk!",
+  suspects:['Hana','Isaac','Jordan','Kira','Luis','Mia','Nico'],
+  locations:[L_('Computer Lab','coding in the computer lab'),L_('Gym','stretching in the gym'),L_('Science Lab','measuring plants in the science lab'),L_('Library','reading in the library'),L_('Hallway','fixing a locker in the hallway'),L_('Cafeteria','buying a snack in the cafeteria'),L_('Music Room','singing in the music room')],
+  spots:[H_('Pencil Case','squeezed into a pencil case','in a pencil case'),H_('Binder','clipped into a binder','in a binder'),H_('Under a Desk','slid under a desk','under a desk'),H_('Lost and Found','dropped in the lost and found','in the lost and found'),H_('Lunch Box','packed in a lunch box','in a lunch box'),H_('Coat Pocket','hidden in a coat pocket','in a coat pocket'),H_('Tissue Box','stuffed in a tissue box','in a tissue box')]},
+};
+const WD_SKIP=['functionsCheck','irrational'];   // yes/no style answers can't make four distinct choices
+const WDV=1;
+const wdAll=()=>({...WD_THEMES,...(S.wdCustom||{})});
+const WD=()=>wdAll()[S.wdTheme]||WD_THEMES.coffee;
+const wdMax=()=>{const t=WD();return Math.max(4,Math.min(7,t.suspects.length,t.locations.length,t.spots.length))};
+const wdN=()=>Math.max(4,Math.min(S.wdN||6,wdMax()));
+const fill=(s,t)=>String(s||'').replace(/\{owner\}/g,S.wdOwner||t.owner||'').replace(/\{n\}/g,wdN());
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const safeAns=s=>esc(String(s??'')).replace(/&lt;(\/?)(sup|sub|b|i)&gt;/g,'<$1$2>');
+const unesc=s=>String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+
+function wdNewPlan(){
+ const t=WD(),n=wdN(),N=2*(n-1);
+ const byName=a=>a.sort((x,y)=>(x.name||x).localeCompare(y.name||y));
+ const sus=byName(shuffle([...t.suspects]).slice(0,n)),loc=byName(shuffle([...t.locations]).slice(0,n)),spt=byName(shuffle([...t.spots]).slice(0,n));
+ const s0=ri(0,n-1),l0=ri(0,n-1),h0=ri(0,n-1);
+ const os=shuffle([...Array(n).keys()].filter(i=>i!==s0)),ol=shuffle([...Array(n).keys()].filter(i=>i!==l0));
+ const alibis=os.map((s,i)=>({t:'a',s,l:ol[i]})),hides=[...Array(n).keys()].filter(i=>i!==h0).map(h=>({t:'h',h}));
+ const swap=pick(alibis);                       // the clue that flips for the alternate ending
+ const rest=shuffle([...alibis.filter(a=>a!==swap),...hides]);
+ const correct=[...rest,swap];                  // last problem carries the swappable clue
+ return {v:WDV,theme:S.wdTheme,n,N,sus:sus.map(x=>x),loc,spt,s0,l0,h0,s1:swap.s,l1:swap.l,correct,alt:{t:'a',s:s0,l:l0}};
+}
+const clueKey=c=>c.t==='a'?`a${c.s}-${c.l}`:`h${c.h}`;
+function clueText(pl,c){const t=WD();return c.t==='a'?`${pl.sus[c.s]} was ${pl.loc[c.l].doing}.`:`${fill(t.subject,t)} ${t.verb||'was'} not ${pl.spt[c.h].clue}.`}
+// wrong-answer clues: true clues from other problems plus "trap" clues that would wrongly clear part of the real answer
+function wdWrong(pl,k,own,sol){
+ const {s,l,h}=sol,n=pl.n,used=new Set([clueKey(own)]),out=[];
+ const otherLoc=()=>{let x;do{x=ri(0,n-1)}while(x===l);return x},otherSus=()=>{let x;do{x=ri(0,n-1)}while(x===s);return x};
+ const traps=shuffle([{t:'a',s,l:otherLoc()},{t:'a',s:otherSus(),l},{t:'h',h},{t:'a',s,l}]);
+ const others=shuffle(pl.correct.filter((c,i)=>i!==k));
+ const want=ri(1,2);
+ for(const c of traps){if(out.length>=want)break;if(!used.has(clueKey(c))){used.add(clueKey(c));out.push(c)}}
+ for(const c of [...others,...traps]){if(out.length>=3)break;if(!used.has(clueKey(c))){used.add(clueKey(c));out.push(c)}}
+ return out;
+}
+function wdChoices(p,avoidAll){
+ const a=p.short||p.answer||'?',out=[],seen=new Set([norm(a)]);
+ for(const c of (p.choices||[])){if(out.length>=3)break;const k=norm(c);if(c&&!seen.has(k)){seen.add(k);out.push(c)}}
+ if(/^(one solution|no solution|infinitely many)$/.test(unesc(a)))['one solution','no solution','infinitely many','two solutions'].forEach(c=>{if(out.length<3&&!seen.has(norm(c))){seen.add(norm(c));out.push(c)}});
+ let guard=0;while(out.length<3&&guard++<20){const d=distract(a,seen,avoidAll.filter(x=>!seen.has(norm(x))));seen.add(norm(d));out.push(d)}
+ return out;
+}
+function wdBuild(force){
+ if(force||!S.wdPlan||S.wdPlan.v!==WDV||S.wdPlan.theme!==S.wdTheme||S.wdPlan.n!==wdN())S.wdPlan=wdNewPlan();
+ const pl=S.wdPlan,probs=effective(),ans=probs.map(p=>p.short||p.answer||'?');
+ const sig=JSON.stringify([pl.correct.map(clueKey),ans.map(norm),probs.map(p=>(p.choices||[]).join('|'))]);
+ if(S.wdSig===sig&&S.wdOpts)return;
+ const mk=(k,own,sol)=>{const p=probs[k],wrong=wdChoices(p,ans),bad=wdWrong(pl,k,own,sol);
+  return shuffle([{a:ans[k],c:own,ok:true},...wrong.map((w,i)=>({a:w,c:bad[i]||bad[0],ok:false}))])};
+ const main={s:pl.s0,l:pl.l0,h:pl.h0},alt={s:pl.s1,l:pl.l1,h:pl.h0};
+ S.wdOpts=pl.correct.map((c,k)=>mk(k,c,main));
+ const last=pl.N-1;S.wdAltOpts=S.wdOpts[last].map(o=>o.ok?{...o,c:pl.alt}:{...o});
+ // the alternate page must not hand out the old correct clue or a trap that clears the alternate answer
+ const altBad=wdWrong(pl,last,pl.alt,alt);let bi=0;S.wdAltOpts.forEach(o=>{if(!o.ok)o.c=altBad[bi++]||o.c});
+ S.wdSig=sig;
+}
+const LET='ABCD';
+function wdIcon(name,cls='wdic'){return `<svg class="${cls}" viewBox="0 0 64 64">${IC[name]||IC.mag}</svg>`}
+function wdHeader(big,sub){const t=WD();
+ return `<div class="nd"><span>Name:</span><i></i><span>Date:</span><i class="short"></i><span>Period:</span><i class="short" style="flex:.3"></i></div>
+ <div class="wdhead">${wdIcon(t.icon||'coffee')}<div><h1 class="wt wdt">${big}</h1>${sub?`<div class="wdcase">${sub}</div>`:''}</div>${wdIcon('mag')}</div>`}
+function wdCards(list,start){const cols=2,rows=Math.ceil(list.length/cols);
+ return `<div class="pgrid wdgrid" style="--cols:${cols};--rows:${rows};--gmax:${rows>=3?118:170}px">`+list.map((p,j)=>{const i=start+j,span=(list.length%2&&j===list.length-1)?' style="grid-column:span 2"':'';
+  return `<div class="pc"${span} ${p.custom?'':`data-i="${i}" title="Click for a different problem"`}><span class="num">${i+1}</span><span class="rr">↻</span>${p.label?`<div class="lbl">${p.label}</div>`:''}<div class="mx${p.label?'':' wordy'}">${p.html}</div><div class="ans wdans"><span>Answer:</span><i></i></div></div>`}).join('')+'</div>'}
+function wdClueBlock(p,i,opts){const pl=S.wdPlan;
+ return `<div class="wdclue"><div class="wdq"><span class="wdnum">${i+1}</span><div class="wdqt">${p.label?`<div class="lbl">${p.label}</div>`:''}<div class="mx${p.label?'':' wordy'}">${p.html}</div></div></div>
+ <div class="wdopts">${opts.map((o,j)=>`<div class="wdo"><span class="let">${LET[j]}</span><div><div class="oa">${o.a}</div><div class="oc">${clueText(pl,o.c)}</div></div></div>`).join('')}</div></div>`}
+function renderMystery(){
+ wdBuild();
+ const t=WD(),pl=S.wdPlan,probs=effective(),N=pl.N,half=Math.ceil(N/2);
+ const title=esc(S.wdTitle||t.title),sub=esc(S.wdSub||''),obj=fill(t.object,t),ask=fill(t.ask,t);
+ const story=fill(t.story||(t.intro+` ${cap(numWord(pl.n))} students were nearby. Solve each problem, then use the clue pages to match each correct answer to a clue. Cross out every suspect, location, and hiding spot that is accounted for. The ones left over reveal who took ${fill(t.short,t)}, where they were last seen, and where ${fill(t.short,t)} ${t.verb||'was'} hidden.`),t);
+ const chart=`<div class="wdchart"><h2>${esc(ask)}</h2><div class="wdcols">${[['The Suspects',pl.sus],['Last Known Locations',pl.loc.map(x=>x.name)],['Hiding Spot',pl.spt.map(x=>x.name)]].map(([h,l])=>`<div><div class="wdpill">${h}</div>${l.map(x=>`<div class="wdbox"><span></span>${esc(x)}</div>`).join('')}</div>`).join('')}</div></div>`;
+ let html=`<div class="pagelabel">Student page 1</div><div class="page"><div class="frame">${wdHeader('Whodunnit?',title)}${sub?`<div class="wdsub">${sub}</div>`:''}<div class="wdstory">${esc(story)}</div>${wdCards(probs.slice(0,half),0)}<div class="wdfoot">Solve first, then use the clue pages!</div></div></div>`;
+ html+=`<div class="pagelabel">Student page 2</div><div class="page"><div class="frame">${wdHeader('Whodunnit? Continued','')}<div class="wdsub">Solve the rest of the mystery!</div>${wdCards(probs.slice(half),half)}${chart}</div></div>`;
+ for(let i=0,pg=1;i<N;i+=3,pg++){
+  html+=`<div class="pagelabel">Clue page ${pg}</div><div class="page"><div class="frame">${wdHeader('Clue Pages','')}<div class="wdsub">Match each correct answer to its clue</div><div class="wdcluelist">${probs.slice(i,i+3).map((p,j)=>wdClueBlock(p,i+j,S.wdOpts[i+j])).join('')}</div><div class="wdfoot">Use your answers to solve the mystery!</div></div></div>`}
+ if(S.wdTeacher){
+  const sol=(s,l)=>`${pl.sus[s]} took ${esc(obj)} ${pl.loc[l].at} and hid ${t.pronoun||'it'} ${pl.spt[pl.h0].at}.`;
+  const stds=[...new Set(S.topics.map(id=>{for(const[,ds]of TOPICS)for(const[, ,l]of ds)for(const x of l)if(x[0]===id)return x[2];return null}).filter(Boolean))];
+  const rows=probs.map((p,i)=>{const o=S.wdOpts[i],j=o.findIndex(x=>x.ok);return `<tr><td class="n">${i+1}</td><td class="a">${LET[j]}</td><td>${o[j].a}</td><td>${esc(clueText(pl,o[j].c))}</td></tr>`}).join('');
+  html+=`<div class="pagelabel">Teacher page · answer key</div><div class="page keypage"><div class="frame"><span class="keyhead">TEACHER PAGE</span>${wdHeader('Teacher Directions',title).replace(/<div class="nd">[\s\S]*?<\/div>/,'')}
+   <div class="wdtg"><div class="wdtbox"><b>Procedure</b><ol><li>Give students the two student pages.</li><li>Students solve all ${N} problems.</li><li>Students use the clue pages to match each correct answer to a clue.</li><li>Students cross out the suspects, locations, and hiding spots that are accounted for.</li><li>The one left in each column reveals the solution.</li></ol></div>
+   <div class="wdtbox"><b>Supplies</b><p>Student pages, clue pages, pencil, scratch paper</p>${stds.length?`<b>Standards</b><p>${stds.join(', ')}</p>`:''}<p class="wdtip">Tip: laminate the clue pages to reuse them.</p></div></div>
+   <div class="wdtg"><div class="wdsol"><div class="wdpill">Main solution</div><p>${sol(pl.s0,pl.l0)}</p></div>${S.wdAlt?`<div class="wdsol"><div class="wdpill">Alternate ending</div><p>${sol(pl.s1,pl.l1)}</p><small>Swap in the alternate clue #${N} page.</small></div>`:''}</div>
+   <table class="key wdkey"><tr><th>#</th><th>Letter</th><th>Answer</th><th>Clue it unlocks</th></tr>${rows}${S.wdAlt?(()=>{const o=S.wdAltOpts,j=o.findIndex(x=>x.ok);return `<tr class="altrow"><td class="n">${N}*</td><td class="a">${LET[j]}</td><td>${o[j].a}</td><td>${esc(clueText(pl,o[j].c))} <i>(alternate page)</i></td></tr>`})():''}</table></div></div>`;
+ }
+ if(S.wdAlt){
+  html+=`<div class="pagelabel">Alternate ending · clue #${N}</div><div class="page"><div class="frame">${wdHeader('Alternate Ending','')}<div class="wdsub">Use this page for a different class period</div>
+   <div class="wdcluelist">${wdClueBlock(probs[N-1],N-1,S.wdAltOpts)}</div>
+   <div class="wdfoot">Swap this page in place of the regular clue #${N}.</div></div></div>`;
+ }
+ document.getElementById('pages').innerHTML=html;
+ document.querySelectorAll('.pc[data-i]').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;const seen=new Set(S.problems.map(pk));S.problems[i]=genOne(S.problems[i].topic||pick(wdTopics()),seen);save();render()});
+ fit();save();
+}
+const numWord=n=>['zero','one','two','three','four','five','six','seven','eight'][n]||String(n);
+const wdTopics=()=>{const f=(S.topics.length?S.topics:['twoStep']).filter(x=>!WD_SKIP.includes(x));return f.length?f:['twoStep']};
+function addMystery(obj,name){
+ const need=['suspects','locations'];for(const k of need)if(!Array.isArray(obj[k])||obj[k].length<4)throw new Error(`a mystery needs at least 4 "${k}"`);
+ const spots=obj.hidingSpots||obj.spots;if(!Array.isArray(spots)||spots.length<4)throw new Error('a mystery needs at least 4 "hidingSpots"');
+ const title=obj.title||name.replace(/\.json$/i,'');
+ const id='c-'+(title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'case');
+ const L=obj.locations.map(x=>typeof x==='string'?L_(x,'seen in the '+x.toLowerCase()):L_(x.name,x.doing||('seen in the '+x.name.toLowerCase()),x.at));
+ const H=spots.map(x=>typeof x==='string'?H_(x,'hidden in the '+x.toLowerCase(),'in the '+x.toLowerCase()):H_(x.name,x.clue||('hidden in the '+x.name.toLowerCase()),x.at||('in the '+x.name.toLowerCase())));
+ const th={custom:true,tile:obj.tile||title,icon:IC[obj.icon]?obj.icon:'mag',title,subtitle:obj.subtitle||'',owner:obj.owner||'',object:obj.object||'the missing item',short:obj.short||obj.object||'the item',
+  subject:obj.subject||cap(obj.short||obj.object||'the item'),verb:obj.verb||'was',pronoun:obj.pronoun||'it',ask:obj.ask||'Whodunnit?',intro:obj.intro||'',story:obj.story||'',suspects:obj.suspects.map(String),locations:L,spots:H};
+ S.wdCustom=S.wdCustom||{};S.wdCustom[id]=th;S.wdTheme=id;S.wdTitle=title;S.wdSub=th.subtitle;if(th.owner)S.wdOwner=th.owner;
+ let extra='';
+ if(Array.isArray(obj.questions)&&obj.questions.length){addBank({title:title+' (case questions)',questions:obj.questions,ordered:true},name);
+  const bid=Object.keys(S.banks).find(k=>S.banks[k].title===title+' (case questions)');S.topics=['bank:'+bid];
+  S.wdN=Math.max(4,Math.min(Math.floor(obj.questions.length/2)+1,7));extra=`, ${obj.questions.length} questions`}
+ if(S.mode!=='mystery'){S.stash[S.mode]=S.problems;S.mode='mystery';S.problems=[]}
+ S.wdPlan=null;S.wdSig=null;
+ return `mystery “${title}”${extra}`;
+}
+function wdExport(){
+ const t=WD(),probs=effective(),pl=S.wdPlan;
+ const o={type:'mystery',title:S.wdTitle||t.title,subtitle:S.wdSub||'',owner:S.wdOwner||t.owner||'',icon:t.icon,object:t.object,short:t.short,subject:t.subject,verb:t.verb,pronoun:t.pronoun,ask:t.ask,intro:t.intro,
+  suspects:t.suspects,locations:t.locations,hidingSpots:t.spots,
+  questions:probs.map((p,i)=>({label:unesc(p.label||''),text:p.html,answer:unesc(p.short||p.answer||''),choices:(S.wdOpts&&S.wdOpts[i]?S.wdOpts[i].filter(x=>!x.ok).map(x=>unesc(x.a)):[])}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+ a.download=(o.title||'mystery').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();
+}
+
 /* ===================== render ===================== */
 const ico=(svg,cls='ico')=>`<svg viewBox="0 0 64 64" class="${cls}">${svg}</svg>`;
 const header=()=>`<div class="nd"><span>Name:</span><i></i><span>Date:</span><i class="short"></i></div><h1 class="wt">${esc(S.title)}</h1><div class="ws">${esc(S.sub)}</div>`;
@@ -1290,6 +1528,7 @@ function layout(n){return n===2?[2,1]:n===3?[3,1]:n===4?[2,2]:n===6?[3,2]:n===8?
 
 function render(){
  if(S.mode==='maze')return renderMaze();
+ if(S.mode==='mystery')return renderMystery();
  const t=TH(),probs=effective(),[cols,rows]=layout(S.n);
  const cards=probs.map((p,i)=>`<div class="pc c${cols}" ${p.custom?'':`data-i="${i}" title="Click for a different problem"`}><span class="num">${i+1}</span><span class="rr">↻</span>${p.label?`<div class="lbl">${p.label}</div>`:''}<div class="mx${p.label?'':' wordy'}">${p.html}</div><div class="ans"><i></i></div></div>`).join('');
  const page1=`<div class="pagelabel">Page 1 · Earn</div><div class="page"><div class="frame">${header()}
@@ -1329,15 +1568,24 @@ function render(){
 function buildUI(){
  document.getElementById('themes').innerHTML=Object.entries(THEMES).map(([id,t])=>`<button class="th${id===S.theme?' on':''}" data-t="${id}"><svg viewBox="0 0 64 64">${t.items[id==='tree'?0:id==='pizza'?0:id==='tank'?0:0][2]}</svg>${t.tile}</button>`).join('');
  document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);buildUI();render()});
- const mz=S.mode==='maze',show=(id,on)=>document.getElementById(id).style.display=on?'':'none';
+ const mz=S.mode==='maze',wd=S.mode==='mystery',show=(id,on)=>document.getElementById(id).style.display=on?'':'none';
  document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.mode));
- show('themes',!mz);show('nWrap',!mz);show('shopCard',!mz);show('mzWrap',mz);show('newpath',mz);
- document.getElementById('h1t').textContent=mz?'1. Title':'1. Pick a theme';
+ show('themes',!mz&&!wd);show('nWrap',!mz&&!wd);show('shopCard',!mz&&!wd);show('mzWrap',mz);show('newpath',mz);show('wdThemes',wd);show('wdCard',wd);
+ if(wd){const all=wdAll();document.getElementById('wdThemes').innerHTML=Object.entries(all).map(([id,t])=>`<button class="th${id===S.wdTheme?' on':''}" data-wd="${id}"><svg viewBox="0 0 64 64">${IC[t.icon]||IC.mag}</svg>${esc(t.tile||t.title)}${t.custom?` <span data-wdrm="${id}" title="Remove" style="margin-left:auto;color:#a2453c">✕</span>`:''}</button>`).join('');
+  document.querySelectorAll('[data-wd]').forEach(b=>b.onclick=e=>{const rm=e.target.closest('[data-wdrm]');
+   if(rm){if(!confirm('Remove this mystery?'))return;delete S.wdCustom[rm.dataset.wdrm];if(S.wdTheme===rm.dataset.wdrm)S.wdTheme='coffee';}
+   else{S.wdTheme=b.dataset.wd;const t=WD();S.wdTitle=t.title;S.wdSub=t.subtitle||'Math Mystery';if(t.owner)S.wdOwner=t.owner;}
+   S.wdPlan=null;fitCount();buildUI();render()});
+  document.getElementById('wdowner').value=S.wdOwner||'';document.getElementById('wdn').value=wdN();
+  [...document.getElementById('wdn').options].forEach(o=>o.disabled=+o.value>wdMax());
+  document.getElementById('wdalt').checked=!!S.wdAlt;document.getElementById('wdteach').checked=!!S.wdTeacher;}
+ document.getElementById('h1t').textContent=wd?'1. Pick a mystery':mz?'1. Title':'1. Pick a theme';
  document.getElementById('h4t').textContent=(mz?'3':'4')+'. Your own problems';
+ if(wd)document.getElementById('h4t').textContent='4. Your own problems';
  document.getElementById('h5t').textContent=(mz?'4':'5')+'. Print';
  {const[c,r]=mzDims();document.getElementById('mzc').value=c;document.getElementById('mzr').value=r;
   const n=c*r,sz=c*r>=20?'small':c*r>=12?'medium':'large';document.getElementById('mzcount').textContent=`${n} problems · ${sz} octagons`;}
- document.getElementById('title').value=mz?S.mzTitle:S.title;document.getElementById('sub').value=mz?S.mzSub:S.sub;
+ document.getElementById('title').value=wd?S.wdTitle:mz?S.mzTitle:S.title;document.getElementById('sub').value=wd?S.wdSub:mz?S.mzSub:S.sub;
  S.topics=S.topics.filter(t=>!t.startsWith('bank:')||S.banks[t.slice(5)]);
  const bankIds=Object.keys(S.banks);
  document.getElementById('topics').innerHTML=(bankIds.length?`<div class="grp">My question banks</div>`+bankIds.map(id=>`<div class="bankrow"><label class="chk"><input type="checkbox" value="bank:${id}" ${S.topics.includes('bank:'+id)?'checked':''}> ${esc(S.banks[id].title)} <span style="color:var(--soft);font-size:12px">(${S.banks[id].questions.length})</span></label><button class="x" data-rm="${id}" title="Remove this bank">✕</button></div>`).join(''):'')
@@ -1360,8 +1608,14 @@ function buildUI(){
  document.getElementById('key').checked=S.key;
 }
 
-document.getElementById('title').oninput=e=>{S[S.mode==='maze'?'mzTitle':'title']=e.target.value;render()};
-document.getElementById('sub').oninput=e=>{S[S.mode==='maze'?'mzSub':'sub']=e.target.value;render()};
+document.getElementById('title').oninput=e=>{S[S.mode==='mystery'?'wdTitle':S.mode==='maze'?'mzTitle':'title']=e.target.value;render()};
+document.getElementById('sub').oninput=e=>{S[S.mode==='mystery'?'wdSub':S.mode==='maze'?'mzSub':'sub']=e.target.value;render()};
+document.getElementById('wdowner').oninput=e=>{S.wdOwner=e.target.value;render()};
+document.getElementById('wdn').onchange=e=>{S.wdN=+e.target.value;S.wdPlan=null;fitCount();render()};
+document.getElementById('wdnew').onclick=()=>{S.wdPlan=null;render()};
+document.getElementById('wdalt').onchange=e=>{S.wdAlt=e.target.checked;render()};
+document.getElementById('wdteach').onchange=e=>{S.wdTeacher=e.target.checked;render()};
+document.getElementById('wdexport').onclick=()=>wdExport();
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.v)return;S.stash[S.mode]=S.problems;S.mode=b.dataset.v;S.problems=S.stash[S.mode]||[];if(!S.problems.length)makeProblems();else fitCount();buildUI();render()});
 const setMz=()=>{S.mzSize=document.getElementById('mzc').value+'x'+document.getElementById('mzr').value;fitCount();S.mzPath=null;buildUI();render()};
 document.getElementById('mzc').onchange=setMz;document.getElementById('mzr').onchange=setMz;

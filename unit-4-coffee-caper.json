@@ -1,0 +1,172 @@
+{
+ "type": "mystery",
+ "title": "Unit 4 Coffee Caper",
+ "subtitle": "Linear Equations & Inequalities",
+ "owner": "Mrs. Miranda",
+ "icon": "coffee",
+ "object": "{owner}'s coffee",
+ "short": "the coffee",
+ "subject": "The coffee",
+ "verb": "was",
+ "pronoun": "it",
+ "ask": "Who Took {owner}'s Coffee?",
+ "intro": "Before first period started, {owner} set a fresh coffee on the desk, turned around to greet students, and poof — it disappeared!",
+ "suspects": [
+  "Ava",
+  "Ben",
+  "Chloe",
+  "Diego",
+  "Emma",
+  "Finn"
+ ],
+ "locations": [
+  {
+   "name": "Art Room",
+   "doing": "sketching in the art room"
+  },
+  {
+   "name": "Cafeteria",
+   "doing": "chatting in the cafeteria"
+  },
+  {
+   "name": "Computer Lab",
+   "doing": "working in the computer lab"
+  },
+  {
+   "name": "Courtyard",
+   "doing": "hanging out in the courtyard"
+  },
+  {
+   "name": "Gym",
+   "doing": "practicing in the gym"
+  },
+  {
+   "name": "Library",
+   "doing": "shelving books in the library"
+  }
+ ],
+ "hidingSpots": [
+  {
+   "name": "Backpack",
+   "clue": "hidden in a backpack",
+   "at": "in a backpack"
+  },
+  {
+   "name": "Locker",
+   "clue": "tucked into a locker",
+   "at": "in a locker"
+  },
+  {
+   "name": "Lunch Bag",
+   "clue": "sealed in a lunch bag",
+   "at": "in a lunch bag"
+  },
+  {
+   "name": "Mini Fridge",
+   "clue": "stashed in the mini fridge",
+   "at": "in the mini fridge"
+  },
+  {
+   "name": "Supply Closet",
+   "clue": "left in the supply closet",
+   "at": "in the supply closet"
+  },
+  {
+   "name": "Travel Mug",
+   "clue": "poured into a travel mug",
+   "at": "in a travel mug"
+  }
+ ],
+ "questions": [
+  {
+   "text": "A note says 2y = 3x − 8. What is the slope?",
+   "answer": "3/2",
+   "choices": [
+    "2",
+    "−3/2",
+    "−2/3"
+   ]
+  },
+  {
+   "text": "Write an equation in point-slope form for the line through (2, 5) with slope −3.",
+   "answer": "y − 5 = −3(x − 2)",
+   "choices": [
+    "y = −3x + 11",
+    "y − 2 = −3(x − 5)",
+    "y − 5 = 3(x − 2)"
+   ]
+  },
+  {
+   "text": "Rewrite y = 2x − 7 in standard form.",
+   "answer": "2x − y = 7",
+   "choices": [
+    "x − 2y = 7",
+    "2x + y = 7",
+    "y − 2x = 7"
+   ]
+  },
+  {
+   "text": "A line passes through (0, 2) and (4, 0). Write the equation in slope-intercept form.",
+   "answer": "y = −½x + 2",
+   "choices": [
+    "y = ½x − 2",
+    "y = −2x + 4",
+    "y = 2x − 1"
+   ]
+  },
+  {
+   "text": "The coffee club starts with $6 in its tip jar and raises $1.50 per coffee sold. Write an equation for the total money y after x coffees are sold.",
+   "answer": "y = 1.5x + 6",
+   "choices": [
+    "y = 6x + 1.5",
+    "y = x + 7.5",
+    "y = 1.5x − 6"
+   ]
+  },
+  {
+   "text": "The line 5x + y = 4 is on the board. What is the slope of a line perpendicular to it?",
+   "answer": "1/5",
+   "choices": [
+    "−5",
+    "5",
+    "−1/5"
+   ]
+  },
+  {
+   "text": "Write an equation of the line parallel to y = 2x + 1 that passes through (3, −4).",
+   "answer": "y = 2x − 10",
+   "choices": [
+    "y = 2x + 10",
+    "y = −2x + 2",
+    "y = ½x − 11/2"
+   ]
+  },
+  {
+   "text": "Write an equation of the line perpendicular to y = −½x + 3 that passes through (4, 1).",
+   "answer": "y = 2x − 7",
+   "choices": [
+    "y = −2x + 9",
+    "y = 2x + 9",
+    "y = −½x + 3"
+   ]
+  },
+  {
+   "text": "Let f(x) = x + 2. If g(x) = f(x − 3) − 4, write g(x).",
+   "answer": "g(x) = x − 5",
+   "choices": [
+    "g(x) = x + 1",
+    "g(x) = x + 5",
+    "g(x) = 4x − 2"
+   ]
+  },
+  {
+   "text": "Mrs. Miranda can spend at most $28 on coffees for tutoring. Each coffee costs $4 and there is a one-time $8 delivery fee. Write an inequality that models the number c of coffees she can order.",
+   "answer": "4c + 8 ≤ 28",
+   "choices": [
+    "4c + 8 < 28",
+    "8c + 4 ≤ 28",
+    "4c − 8 ≤ 28"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,7 @@
 
 A printable math worksheet generator with two worksheet types:
 - **Earn & Shop**: students solve problems to earn money, then "shop" on page 2.
+- **WhoDunnit**: a math mystery. Students solve problems, match answers to clues, and cross off suspects, locations and hiding spots until one of each is left. Includes clue pages, a teacher answer key and an alternate-ending page.
 - **Bee Maze**: octagon cells joined by honeycomb paths. Students solve each problem and follow the path labeled with their answer from the bee to the hive.
 
 ## Topics
@@ -17,3 +18,8 @@ Each question needs `answer` plus at least one of `text`, `graph`, or `image`. O
 Images can be a path in your repo (e.g. `images/triangle.png`, relative to the JSON file) or a full link.
 
 For mazes, a long answer can include a `short` version to show on the maze paths, e.g. `"short": "(x − 5, y − 3)"`.
+
+## WhoDunnit mystery files
+Upload a mystery `.json` under **Question banks** (or type `mysteries/unit-4-coffee-caper.json` and click Load).
+A mystery file has `suspects`, `locations` (`name`, `doing`), `hidingSpots` (`name`, `clue`, `at`), story text, and optional `questions`
+(`text`, `answer`, `choices` = three wrong answers). Use **Download this mystery as .json** in the app to get a ready-made example.
