@@ -324,6 +324,31 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
     <input type="text" id="sub">
   </div>
 
+  <div class="card-ui" style="--tape:var(--blush)" id="wdEdit">
+    <h3>People, places &amp; hiding spots</h3>
+    <p class="hint" id="wdeNote" style="margin-top:0"></p>
+    <div id="wdeBuiltin" style="display:none"><button id="wdeCopy"></button></div>
+    <div id="wdeForm">
+      <label class="f" for="wde-sus">People (suspects), one per line</label><textarea id="wde-sus" placeholder="Student names"></textarea>
+      <label class="f" for="wde-loc">Places: place | what the person was doing there</label><textarea id="wde-loc" placeholder="Room 112 | finishing a quiz in Room 112"></textarea>
+      <label class="f" for="wde-spot">Hiding spots: spot | how it was hidden</label><textarea id="wde-spot" placeholder="Trophy case | propped up in the trophy case"></textarea>
+      <p class="msg" id="wde-msg"></p>
+      <p class="hint">Clues are built from your words: “Maya <i>was finishing a quiz in Room 112</i>.” and “The coffee was not <i>propped up in the trophy case</i>.” Use at least 4 of each; up to 7 are used.</p>
+      <details class="dom" id="wdeMore" style="margin-top:10px"><summary><span>Story, title &amp; picture</span></summary>
+        <label class="f" for="wde-title">Mystery name</label><input type="text" id="wde-title">
+        <label class="f" for="wde-icon">Picture</label>
+        <select id="wde-icon"><option value="coffee">Coffee cup</option><option value="frog">Plush frog</option><option value="cookie">Cookie</option><option value="trophy">Trophy</option><option value="calc">Calculator</option><option value="mag">Magnifying glass</option><option value="hat">Detective hat</option><option value="note">Notebook</option><option value="print">Fingerprint</option><option value="feet">Footprints</option></select>
+        <label class="f" for="wde-object">What went missing?</label><input type="text" id="wde-object" placeholder="{owner}'s coffee">
+        <label class="f" for="wde-short">Short name for it</label><input type="text" id="wde-short" placeholder="the coffee">
+        <label class="chk"><input type="checkbox" id="wde-plural"> It's more than one thing (cookies, keys…)</label>
+        <label class="f" for="wde-intro">Opening story</label><textarea id="wde-intro" style="min-height:80px"></textarea>
+        <p class="hint" style="margin-top:4px">Type <b>{owner}</b> for the teacher's name. The solving directions are added after your story.</p>
+        <label class="f" for="wde-ask">Question above the cross-off chart</label><input type="text" id="wde-ask" placeholder="Who Took {owner}'s Coffee?">
+        <div style="height:8px"></div>
+      </details>
+    </div>
+  </div>
+
   <div class="card-ui" style="--tape:var(--blush)">
     <h3>2. Choose the math</h3>
     <div id="topics"></div>
@@ -370,31 +395,6 @@ pre.fmt{background:#f6f0e3;border-radius:8px;padding:8px;font-size:11px;white-sp
 <p class="hint">For mazes, long answers can add a short version for the path labels: <b>"short": "(x−5, y−3)"</b>.</p>
 <p class="hint">Graph extras: <b>"functions": ["x^2 - 4"]</b>, <b>"segments"</b>, <b>"polygons"</b>, points with a name like <b>[3,-2,"A"]</b>, and <b>"numbers": 2</b> to label every 2nd grid line. “level” (1–3) is optional and matches Easy / Medium / Hard.</p>
     </details>
-  </div>
-
-  <div class="card-ui" style="--tape:var(--blush)" id="wdEdit">
-    <h3>Mystery scene</h3>
-    <div id="wdeBuiltin">
-      <p class="hint" style="margin-top:0">This is a built-in mystery. Write your own story, characters, locations and hiding spots. The math, right answers, wrong answers and clues are filled in for you.</p>
-      <button class="btn" id="wdeCopy">✏️ Write my own mystery</button>
-      <p class="hint">It starts as a copy of the mystery you have selected, so you can change as much or as little as you like.</p>
-    </div>
-    <div id="wdeForm">
-      <label class="f" for="wde-title">Mystery name</label><input type="text" id="wde-title">
-      <label class="f" for="wde-icon">Picture</label>
-      <select id="wde-icon"><option value="coffee">Coffee cup</option><option value="frog">Plush frog</option><option value="cookie">Cookie</option><option value="trophy">Trophy</option><option value="calc">Calculator</option><option value="mag">Magnifying glass</option><option value="hat">Detective hat</option><option value="note">Notebook</option><option value="print">Fingerprint</option><option value="feet">Footprints</option></select>
-      <label class="f" for="wde-object">What went missing?</label><input type="text" id="wde-object" placeholder="{owner}'s coffee">
-      <label class="f" for="wde-short">Short name for it</label><input type="text" id="wde-short" placeholder="the coffee">
-      <label class="chk"><input type="checkbox" id="wde-plural"> It's more than one thing (cookies, keys…)</label>
-      <label class="f" for="wde-intro">Opening story</label><textarea id="wde-intro" style="min-height:80px"></textarea>
-      <p class="hint" style="margin-top:4px">Type <b>{owner}</b> to fill in the teacher's name. The directions for solving are added after your story.</p>
-      <label class="f" for="wde-ask">Question above the cross-off chart</label><input type="text" id="wde-ask" placeholder="Who Took {owner}'s Coffee?">
-      <label class="f" for="wde-sus">Suspects (one per line)</label><textarea id="wde-sus"></textarea>
-      <label class="f" for="wde-loc">Locations: name | what the person was doing there</label><textarea id="wde-loc" placeholder="Gym | shooting hoops in the gym"></textarea>
-      <label class="f" for="wde-spot">Hiding spots: name | how it was hidden</label><textarea id="wde-spot" placeholder="Backpack | hidden in a backpack"></textarea>
-      <p class="msg" id="wde-msg"></p>
-      <p class="hint">Clues are built from these, e.g. “Ava <i>was shooting hoops in the gym</i>.” and “The coffee was not <i>hidden in a backpack</i>.” You need at least 4 suspects, 4 locations and 4 hiding spots. Up to 7 of each are used.</p>
-    </div>
   </div>
 
   <div class="card-ui" style="--tape:var(--mustard)" id="wdCard">
@@ -1580,7 +1580,15 @@ function wdEditorMsg(){const t=WD(),c=[t.suspects.length,t.locations.length,t.sp
  else{m.className='msg good';m.textContent=`${c[0]} suspects · ${c[1]} locations · ${c[2]} hiding spots — up to ${Math.min(7,...c)} of each can be used.`}}
 let wdEditTimer=null;
 function wdEditorInput(){
- const t=WD();if(!t.custom)return;
+ if(!WD().custom){
+  // first edit of a built-in mystery: keep what was just typed, copy everything else, then apply the edit
+  const ids=['wde-title','wde-icon','wde-object','wde-short','wde-intro','wde-ask','wde-sus','wde-loc','wde-spot'],keep={};
+  ids.forEach(id=>keep[id]=document.getElementById(id).value);const pl=document.getElementById('wde-plural').checked;
+  const wasTitle=WD().title;wdCopyToCustom(false);
+  ids.forEach(id=>{const el=document.getElementById(id);if(id==='wde-title'&&keep[id]===wasTitle)return;el.value=keep[id]});
+  document.getElementById('wde-plural').checked=pl;
+ }
+ const t=WD();
  const g=id=>document.getElementById(id).value;
  t.title=g('wde-title').trim()||'My Mystery';t.tile=t.title;t.icon=g('wde-icon');t.object=g('wde-object').trim()||'the missing item';
  t.short=g('wde-short').trim()||t.object;const pl=document.getElementById('wde-plural').checked;t.verb=pl?'were':'was';t.pronoun=pl?'them':'it';
@@ -1597,14 +1605,14 @@ function wdEditorInput(){
  const before=NUM();if(wdN()*2-2!==S.problems.length||before!==S.problems.length)fitCount();
  clearTimeout(wdEditTimer);wdEditTimer=setTimeout(()=>render(),120);
 }
-function wdCopyToCustom(){
+function wdCopyToCustom(focus=true){
  const t=WD(),base=JSON.parse(JSON.stringify(t));
  const id='c-my-'+Date.now().toString(36);
- base.custom=true;base.title=(t.custom?t.title+' (copy)':'My '+t.title.replace(/^The /,''));base.tile=base.title;delete base.story;
+ base.custom=true;base.title=(t.custom?t.title+' (copy)':'Our '+t.title.replace(/^The /,''));base.tile=base.title;delete base.story;
  if(!base.intro)base.intro=t.story||'';
  S.wdCustom=S.wdCustom||{};S.wdCustom[id]=base;S.wdTheme=id;S.wdTitle=base.title;S.wdPlan=null;
  buildUI();render();
- const f=document.getElementById('wde-title');f.focus();f.select();
+ if(focus){const f=document.getElementById('wde-title');f.focus();f.select()}
 }
 function wdExport(){
  const t=WD(),probs=effective(),pl=S.wdPlan;
@@ -1673,7 +1681,8 @@ function buildUI(){
   document.getElementById('wdowner').value=S.wdOwner||'';document.getElementById('wdn').value=wdN();
   [...document.getElementById('wdn').options].forEach(o=>o.disabled=+o.value>wdMax());
   document.getElementById('wdalt').checked=!!S.wdAlt;document.getElementById('wdteach').checked=!!S.wdTeacher;
-  const cu=!!WD().custom;show('wdeBuiltin',!cu);show('wdeForm',cu);if(cu)wdEditorFill();}
+  const cu=!!WD().custom;wdEditorFill();
+  document.getElementById('wdeNote').innerHTML=cu?'Your own mystery. Changes save automatically in this browser.':'Type your students’ names and your school’s places below. Your changes become <b>your own copy</b> of this mystery, and the original stays as it is.';}
  show('wdEdit',wd);
  document.getElementById('h1t').textContent=wd?'1. Pick a mystery':mz?'1. Title':'1. Pick a theme';
  document.getElementById('h4t').textContent=(mz?'3':'4')+'. Your own problems';
